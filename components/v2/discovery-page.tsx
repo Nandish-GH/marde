@@ -30,7 +30,7 @@ export function DiscoveryPage({ page }: { page: Content }) {
       {page.modified ? <p className={s.updated}>Updated <time dateTime={page.modified}>{page.modified}</time></p> : null}
       {page.contribution ? <p>{page.contribution}</p> : null}
       {isGuide ? <nav aria-label="Breadcrumb"><Link href="/">MARDE</Link> / <span>{displayTitle}</span></nav> : null}
-      {page.sections.map(section => <section key={section.title}><h2>{section.title}</h2>{section.paragraphs.map(text => <p key={text}>{text}</p>)}</section>)}
+      {page.sections.map(section => <section key={section.title}><h2>{section.title}</h2>{section.paragraphs.map(text => <p key={text}>{text}</p>)}{section.steps ? <ol className={s.worksheet}>{section.steps.map(step => <li key={step}><p>{step}</p></li>)}</ol> : null}</section>)}
       {page.sources ? <section><h2>Primary sources</h2><ul>{page.sources.map(source => <li key={source.url}><a href={source.url}>{source.title}</a></li>)}</ul></section> : null}
       {page.related ? <nav aria-label="Related research and platform pages"><ul>{page.related.map(link => <li key={link.href}><Link href={link.href}>{link.title}</Link></li>)}</ul></nav> : null}
       {linkedGuides.length ? <nav aria-label="Explore response guides"><ul>{linkedGuides.map(guide => <li key={guide.slug}><Link href={`/${guide.slug}/`}>{guide.title}</Link></li>)}</ul></nav> : null}

@@ -3,6 +3,30 @@ import AxeBuilder from "@axe-core/playwright";
 
 const slugs = ["drone-aed-delivery-new-jersey", "teleoperated-ground-robot-emergency-response", "aed-delivery-before-ems-arrival", "for-ems-agencies"];
 
+test("research library and shared footer lead to the response guides", async ({ page }) => {
+  await page.goto("/research/");
+  const directory = page.getByRole("navigation", { name: "Response guides", exact: true });
+  for (const slug of slugs) await expect(directory.locator(`a[href="/${slug}/"]`)).toBeVisible();
+  const footer = page.getByRole("navigation", { name: "Footer navigation", exact: true });
+  for (const slug of [slugs[0], slugs[2]]) await expect(footer.locator(`a[href="/${slug}/"]`)).toBeVisible();
+});
+
+test("revised guides expose practical worksheets in HTML and Markdown", async ({ request }) => {
+  for (const [slug, heading, detail] of [
+    [slugs[0], "New Jersey site-review checklist", "Assign the aviation review"],
+    [slugs[2], "A timing worksheet", "Receiver retrieval (T4)"],
+  ]) {
+    const html = await (await request.get(`/${slug}/`)).text();
+    expect(html).toContain(heading);
+    expect(html).toMatch(/<ol\b/);
+    expect(html).toContain(detail);
+    expect(html).toMatch(/datetime="2026-12-03"/i);
+    const markdown = await (await request.get(`/${slug}/index.md`)).text();
+    expect(markdown).toContain(heading);
+    expect(markdown).toContain(detail);
+  }
+});
+
 test("focused guides are discoverable, canonical and readable without JavaScript", async ({ page, request }) => {
   await page.goto("/");
   for (const slug of slugs) {
