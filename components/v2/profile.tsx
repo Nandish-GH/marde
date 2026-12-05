@@ -15,7 +15,7 @@ export function profileMetadata(person:TeamProfile):Metadata{const share=profile
 export function Profile({person}:{person:TeamProfile}){
   const share=profileShare(person);
   const profileUrl = new URL(`${person.slug}/`, canonicalSiteUrl).href;
-  return <div className={s.page}>
+  return <div className={s.page} data-profile={person.slug}>
     <JsonLd data={{ "@context": "https://schema.org", "@type": "Person", "@id": `${profileUrl}#person`, name: person.name, jobTitle: person.role, url: profileUrl, description: person.bio, worksFor: { "@id": new URL("#organization", canonicalSiteUrl).href } }} />
     <svg className={s.background} viewBox="0 0 1400 1100" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-100 850C800 850 400 150 1600 150M-100 890C800 890 440 190 1600 190"/><path d="M190 0v1100M1190 0v1100M0 210h1400M0 860h1400" strokeDasharray="2 12"/><path d="M280 310h30m-15-15v30M1080 780h30m-15-15v30M1020 190h30m-15-15v30"/><circle cx="280" cy="750" r="110"/><circle cx="1120" cy="260" r="75"/></svg>
     <div className={s.card}>

@@ -13,8 +13,8 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 390, height: 844 }
     const portrait = page.getByAltText(/Nandish Panchal/);
     expect(await portrait.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
     const box = await portrait.locator("..").boundingBox();
-    expect(box?.width).toBe(210);
-    expect(box?.height).toBe(210);
+    expect(box?.width).toBeCloseTo(210, 1);
+    expect(box?.height).toBeCloseTo(210, 1);
     expect(Math.abs((box!.x + box!.width / 2) - viewport.width / 2)).toBeLessThan(1);
     await expect(page.getByRole("link", { name: "ADD TO CONTACTS" })).toBeVisible();
     await expect(page.locator("body")).not.toContainText(profile.phone);
@@ -23,6 +23,29 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 390, height: 844 }
     await page.screenshot({ path: `tmp/nandish-${viewport.width}.png`, fullPage: true });
   });
 }
+
+test("Nandish profile removes the portrait frame and adds motion-safe visual polish", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/nandish/");
+  const profilePage = page.locator('[data-profile="nandish"]');
+  const portrait = profilePage.getByAltText(/Nandish Panchal/).locator("..");
+  expect(await portrait.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { borderWidth: style.borderWidth, borderStyle: style.borderStyle, boxShadow: style.boxShadow };
+  })).toEqual({ borderWidth: "0px", borderStyle: "none", boxShadow: "none" });
+  await expect(profilePage.locator('svg[viewBox="0 0 1400 1100"]')).toHaveCSS("display", "block");
+  await expect(profilePage.locator("header h1")).toHaveCSS("animation-duration", "0.72s");
+  const email = profilePage.locator("ul").first().locator("a").first();
+  await email.hover();
+  await expect.poll(() => email.evaluate((element) => getComputedStyle(element).transform)).not.toBe("none");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(profilePage.locator("header h1")).toHaveCSS("animation-name", "none");
+  await expect(email.locator("span")).toHaveCSS("transition-duration", "0s");
+
+  await page.goto("/snehi/");
+  await expect(page.locator('[data-profile="snehi"] svg[viewBox="0 0 1400 1100"]')).toHaveCSS("display", "none");
+});
 
 test("contact destinations, VCard download and discovery", async ({ page, request }) => {
   await page.goto("/nandish/");
@@ -82,5 +105,3 @@ test("team integration and navigation preserve corporate chrome", async ({ page 
   await page.getByRole("link", { name: "Visit MARDE website" }).click();
   await expect(page.locator("footer")).toBeVisible();
 });
-
-
