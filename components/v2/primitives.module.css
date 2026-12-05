@@ -12,3 +12,4 @@
 .kicker i{width:6px;height:6px;display:block;background:var(--v-blue-light);}
 @media(max-width:600px){.action{gap:20px;min-height:50px;}.kicker{font-size:10px;letter-spacing:.1em;margin-bottom:22px;}}
 @media(prefers-reduced-motion:reduce){.action,.action svg{transition:none;}}
+.action:hover{background:#383836;color:white}.kicker{letter-spacing:.055em}.kicker i{display:none}

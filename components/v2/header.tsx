@@ -13,9 +13,10 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   return <header className={s.header} data-v2-header>
-    <Link href="/" className={s.logo} aria-label="MARDE home"><Image src="/brand/marde-logo-horizontal-light.png" width={150} height={40} alt="MARDE" priority unoptimized /></Link>
+    <Link href="/" className={s.logo} aria-label="MARDE home"><Image src="/brand/marde-logo-horizontal.png" width={150} height={40} alt="MARDE" priority unoptimized /></Link>
     <nav aria-label="Main navigation" className={s.desktop}>{links.map(([label, href]) => <Link href={href} key={href} aria-current={pathname.replace(/\/$/, "") === href.replace(/\/$/, "") ? "page" : undefined}>{label}</Link>)}</nav>
     <Link href="/support/" className={s.support}>Support MARDE<Arrow diagonal /></Link>
+    <Link className={s.mobileContact} href="/contact/">Contact</Link>
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger className={s.menu} aria-label="Open main navigation"><span /><span /></Dialog.Trigger>
       <Dialog.Portal><Dialog.Overlay className={s.overlay} /><Dialog.Content className={s.dialog} data-lenis-prevent>

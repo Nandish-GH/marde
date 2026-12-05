@@ -2,24 +2,23 @@ import { NandishPortrait } from "./nandish-portrait";
 import Link from "next/link";
 import { responseStats, systems, faqs, people } from "../../lib/content/v2";
 import { Action, Arrow, Kicker } from "./primitives";
-import { SystemGlyph } from "./system-art";
+
 import { ResponseSequence, NexusConcept, Questions } from "./interactions";
 import s from "./home.module.css";
+import { HandoffIllustration } from "./handoff-illustration";
 import { site } from "../../lib/site-config";
 
 export function Home() {
   return <div className={s.home} data-v2-home>
-    <section className={s.hero} aria-labelledby="hero-heading">
-      <div className={s.heroTop}><span>EMERGENCY-RESPONSE ROBOTICS</span><span><i /> IN DEVELOPMENT</span></div>
-      <div className={s.heroGrid}><div className={s.heroCopy} data-reveal="hero">
-        <h1 id="hero-heading">Response starts<br /><span>before</span> arrival.</h1>
-        <p>Air. Ground. Human control.<br />One coordinated response.</p>
-        <p className={s.heroDescription}>{site.description}</p>
-        <div className={s.actions}><Action href="/technology/">Explore the Technology</Action><Link className={s.quietLink} href="/contact/">Contact MARDE<Arrow diagonal /></Link></div>
-      </div></div>
-      <div className={s.heroBottom}><span>BUILT AROUND THE PATIENT.<br />DESIGNED TO WORK WITH EMS.</span><a href="#response-gap">Discover the system <span>↓</span></a><span>NEW JERSEY, USA<br />PRE-PROTOTYPE / V1</span></div>
+    <section className={s.publicationHero} aria-labelledby="hero-heading">
+      <div>
+        <p className={s.category}>MARDE Inc. / Emergency-response robotics</p>
+        <h1 id="hero-heading">Response starts<br />before arrival.</h1>
+        <p className={s.summary}>{site.description}</p>
+        <a className={s.missionEntry} href="#workflow">Follow the simulated mission ↓</a>
+      </div>
+      <HandoffIllustration />
     </section>
-
     <nav className={s.sectionNav} aria-label="Explore this page"><span>EXPLORE MARDE</span><a href="#system">The system<Arrow /></a><a href="#workflow">How it works<Arrow /></a><a href="#development">What’s next<Arrow /></a></nav>
 
     <section className={`${s.section} ${s.gap}`} id="response-gap" aria-labelledby="gap-heading">
@@ -31,7 +30,7 @@ export function Home() {
 
     <section className={`${s.section} ${s.system}`} id="system" aria-labelledby="system-heading">
       <Kicker number="02">The MARDE architecture</Kicker><div className={s.sectionIntro} data-reveal="editorial"><h2 id="system-heading">Emergency-response robotics.<br /><span>Four connected parts.</span></h2><p className={s.lead}>Closing distance is only part of the response. Access, coordination, and capability need to travel with it.</p></div>
-      <div className={s.systemGrid}>{systems.map((system) => <Link className={s.systemLink} href={`/technology/${system.id}/`} key={system.id} data-reveal="system"><div className={s.systemCode}><span>{system.number} / {system.label}</span><Arrow diagonal /></div><div className={s.systemGlyph}><SystemGlyph type={system.id} /></div><h3>{system.name}</h3><p className={s.systemVerb}>{system.verb}</p><p>{system.text}</p><span className={s.systemMore}>Explore {system.name}<Arrow /></span></Link>)}</div>
+      <div className={s.systemGrid}>{systems.map((system) => <Link className={s.systemLink} href={`/technology/${system.id}/`} key={system.id} data-reveal="system"><div className={s.systemCode}><span>{system.number} / {system.label}</span><Arrow diagonal /></div><h3>{system.name}</h3><p className={s.systemVerb}>{system.verb}</p><p>{system.text}</p><span className={s.systemMore}>Explore {system.name}<Arrow /></span></Link>)}</div>
       <div className={s.systemFoot}><span><i /> Connected through Nexus</span><p>V1: human-in-the-loop. Higher autonomy follows testing and validation.</p></div>
     </section>
 

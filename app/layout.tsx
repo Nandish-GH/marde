@@ -2,19 +2,18 @@ import { SiteShell, PageSurface } from "./site-shell";
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
 
-import "lenis/dist/lenis.css";
 import "./globals.css";
 import { Footer } from "../components/v2/footer";
 import { site } from "./content";
 import { ScrollTop } from "../components/v2/scroll-top";
 import { Header } from "../components/v2/header";
-import { Motion, OpeningReveal } from "../components/v2/motion";
+import { Motion } from "../components/v2/motion";
 import { canonicalSiteUrl, socialImage } from "./metadata";
 import { AnalyticsConsent } from "./analytics-consent";
 
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-space-grotesk", display: "swap" });
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter", display: "swap" });
-const ibmPlexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-ibm-plex-mono", display: "swap" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const ibmPlexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], preload: false, variable: "--font-ibm-plex-mono", display: "swap" });
 
 const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
@@ -49,8 +48,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${ibmPlexMono.variable}`}>
       <body>
         <SiteShell chrome={<>
-        <noscript><style>{".v2-opening{display:none!important}"}</style></noscript>
-        <OpeningReveal />
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <Header />
 

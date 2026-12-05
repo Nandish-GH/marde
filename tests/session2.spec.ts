@@ -54,5 +54,5 @@ test("new graphics and editorial pages remain accessible without motion",async({
   for(const path of ["technology","mission","team","privacy"]){
     await page.goto(`/${path}/`);const axe=await new AxeBuilder({page}).analyze();expect(axe.violations.filter(v=>["critical","serious"].includes(v.impact||"")),path).toEqual([]);
   }
-  await page.goto("/technology/#modules");await expect(page.getByRole("img",{name:/Modules.*Provisional/})).toBeVisible();
+  await page.goto("/technology/#modules");await expect(page.locator("#modules figure figcaption")).toBeVisible();
 });

@@ -28,7 +28,7 @@ test("top control fades both ways and cannot receive focus while hidden", async 
   expect(fadeIn).toBeGreaterThan(0);
   expect(fadeIn).toBeLessThan(1);
   await expect(top).toHaveCSS("opacity", "1");
-  await expect(top).toHaveCSS("background-color", "rgb(17, 20, 24)");
+  await expect(top).toHaveCSS("background-color", "rgb(24, 24, 23)");
   await expect(top).toHaveAttribute("tabindex", "0");
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(top).toHaveAttribute("data-visible", "false");

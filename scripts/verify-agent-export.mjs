@@ -38,7 +38,8 @@ for (const route of publicRoutes) {
     assert.match(mainText, /lower it from hover/);
     assert.match(mainText, /indoor access and stair climbing are deferred/);
     assert.match(mainText, /No robotic application of AED electrodes, tourniquets or CPR is included in V1/);
-    assert.match(mainText, /EARLIER CONCEPT \/ UNDER REVIEW/);
+    assert.match(mainText, /Aircraft configuration and performance remain open engineering questions/);
+    assert.equal($("#air figure ol li").length, 3);
     assert.ok(!mainText.includes('secure-response functions'));
   }
   if (route.path === '/updates/') {

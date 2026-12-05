@@ -16,19 +16,18 @@ test("mobile menu logo returns home and closes the modal", async ({ page, isMobi
 test("current product studies load with honest concept descriptions", async ({ page }) => {
   await page.goto("/technology/");
   for (const type of ["air", "ground", "modules"]) {
-    const img = page.locator(`#${type} picture img`);
-    await img.scrollIntoViewIfNeeded();
-    await expect(img).toHaveAttribute("alt", /concept/i);
-    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    const study = page.locator("#" + type + " figure");
+    await expect(study.locator("figcaption")).toContainText("Concept sequence");
+    await expect(study.getByRole("listitem")).toHaveCount(3);
+    await expect(study.locator("picture, img")).toHaveCount(0);
   }
 });
 
-test("logo opening completes and does not replay on client navigation", async ({ page }) => {
+test("page content opens directly on initial and client navigation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/", { waitUntil: "commit" });
   const opening = page.locator(".v2-opening");
-  await expect(opening.locator("img")).toHaveAttribute("src", "/brand/marde-logo-horizontal-light.png");
-  await expect(page.locator("html")).toHaveAttribute("data-opening-consumed", "true");
+  await expect(page.locator("html")).not.toHaveClass(/lenis/);
   await expect(opening).toBeHidden();
   await page.getByRole("link", { name: "Explore the Technology", exact: true }).first().click();
   await expect(page).toHaveURL(/\/technology\//);

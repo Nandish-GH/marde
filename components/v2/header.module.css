@@ -32,3 +32,6 @@
 @keyframes menuOut{to{transform:translateX(40px);opacity:0;}}
 @media(max-width:900px) and (min-width:761px){.header[data-scrolled="true"]{height:76px;}}
 @media(prefers-reduced-motion:reduce){.dialog[data-state],.overlay[data-state]{animation:none;}}
+.header,.header[data-scrolled="true"]{background:var(--v-paper);color:var(--v-ink);border-bottom:1px solid var(--v-rule)}
+.desktop a::after{background:currentColor}.support{border-color:var(--v-rule)}.support:hover{border-color:var(--v-ink);background:white}
+.mobileContact{display:none}@media(max-width:760px){.mobileContact{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-underline-offset:4px}}
