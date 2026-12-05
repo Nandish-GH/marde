@@ -28,7 +28,7 @@ test("top control fades both ways and cannot receive focus while hidden", async 
   expect(fadeIn).toBeGreaterThan(0);
   expect(fadeIn).toBeLessThan(1);
   await expect(top).toHaveCSS("opacity", "1");
-  await expect(top).toHaveCSS("background-color", "rgb(17, 20, 24)");
+  await expect(top).toHaveCSS("background-color", "rgb(24, 24, 23)");
   await expect(top).toHaveAttribute("tabindex", "0");
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(top).toHaveAttribute("data-visible", "false");
@@ -62,8 +62,8 @@ test("footer color effects also work for keyboard focus without reduced-motion t
   const instagram = page.getByRole("link", { name: "Instagram", exact: true });
   const tiktok = page.getByRole("link", { name: "TikTok", exact: true });
   await instagram.focus();
-  await expect(instagram).toHaveCSS("border-top-color", "rgb(238, 116, 177)");
+  await expect(instagram).toHaveCSS("border-top-color", "rgb(146, 146, 146)");
   await tiktok.focus();
-  await expect(tiktok).toHaveCSS("border-top-color", "rgb(98, 222, 219)");
+  await expect(tiktok).toHaveCSS("border-top-color", "rgb(195, 195, 195)");
   await expect(tiktok).toHaveCSS("transition-duration", "0s");
 });

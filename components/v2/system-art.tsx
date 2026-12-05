@@ -1,14 +1,13 @@
 import type { CSSProperties } from "react";
 import s from "./system-art.module.css";
-import { NexusMark } from "./nexus-mark";
-
+const glyphPaths: Record<string, string> = {
+  air: "M3 15 16 5l13 10-11-3v10l-2 3-2-3V12z",
+  ground: "M4 19v-6l5-4h11l5 6h3v5H4m5-5h11m-7-6v6 M8 22a3 3 0 1 0 6 0 3 3 0 1 0-6 0m12 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0",
+  nexus: "M13 4h6v6h-6zM4 22h6v6H4zm18 0h6v6h-6zM16 10v6M7 22v-6h18v6",
+  modules: "M4 11h24v16H4zM11 11V7h10v4m-5 3v10m-5-5h10",
+};
 export function SystemGlyph({ type }: { type: string }) {
-  if (type === "nexus") return <NexusMark />;
-  return <svg viewBox="0 0 120 100" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-    {type === "air" ? <><path d="M49 36 25 20m46 16 24-16M49 62 25 81m46-19 24 19" strokeWidth="3"/><path d="M49 42 4 48v10l46-5m20-11 46 6v10l-46-5M55 28 43 16l-4 7 17 14m8 0 17-14-4-7-12 12" fill="var(--glyph-fill, #172131)"/><path d="M60 23c-9 0-12 16-12 34s6 23 12 23 12-5 12-23-3-34-12-34Z" fill="var(--glyph-fill, #172131)"/><path d="M13 20h24m46 0h24M13 81h24m46 0h24M25 16v8m70-8v8M25 77v8m70-8v8M55 55h10M60 50v10"/><path d="M52 77v10h16V77"/></> : null}
-    {type === "ground" ? <><path d="m20 38 38-20 40 21-39 21Z" fill="var(--glyph-fill, #172131)"/><path d="M20 38v22l39 21 39-21V39M59 60v21"/><path d="m42 35 16-8 19 9-16 9Z"/><path d="M42 35v14l19 9 16-9V36M61 45v13"/><g fill="var(--glyph-fill, #172131)"><ellipse cx="31" cy="67" rx="7" ry="12" transform="rotate(-25 31 67)"/><ellipse cx="51" cy="77" rx="7" ry="12" transform="rotate(-25 51 77)"/><ellipse cx="73" cy="77" rx="7" ry="12" transform="rotate(25 73 77)"/><ellipse cx="92" cy="67" rx="7" ry="12" transform="rotate(25 92 67)"/></g></> : null}
-    {type === "modules" ? <><path d="m29 32 31-16 31 16-31 17Z" /><path d="M29 32v43l31 16 31-16V32M60 49v42" /><path d="m44 24 31 16M75 40v15M37 54l15 8m-15 1 15 8" /><path d="M22 22V10h16m60 12V10H82M22 80v14h16m60-14v14H82" /></> : null}
-  </svg>;
+  return <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={glyphPaths[type]} /></svg>;
 }
 
 // A role diagram, deliberately not a rendering of finalized MARDE hardware.
@@ -16,14 +15,14 @@ export function SystemArt() {
   return <div className={s.scene} data-reveal="graphic" data-system-art aria-label="Conceptual architecture: Air and Ground connected through Nexus, with adaptable Modules">
     <div className={s.atmosphere} aria-hidden="true" />
     <svg className={s.terrain} viewBox="0 0 800 640" fill="none" aria-hidden="true">
-      <defs><linearGradient id="terrain-fade" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#83a4bd" stopOpacity=".05" /><stop offset=".6" stopColor="#83a4bd" stopOpacity=".36" /><stop offset="1" stopColor="#83a4bd" stopOpacity=".05" /></linearGradient></defs>
+      <defs><linearGradient id="terrain-fade" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#9f9f9f" stopOpacity=".05" /><stop offset=".6" stopColor="#9f9f9f" stopOpacity=".36" /><stop offset="1" stopColor="#9f9f9f" stopOpacity=".05" /></linearGradient></defs>
       {Array.from({ length: 16 }, (_, i) => <path key={i} d={`M${-100+i*45} 650 Q${160+i*18} ${110+i*15} ${850+i*10} ${200+i*25}`} stroke="url(#terrain-fade)" />)}
       {Array.from({ length: 11 }, (_, i) => <path key={i} d={`M-50 ${180+i*40} Q${300+i*12} ${370+i*9} 850 ${60+i*48}`} stroke="url(#terrain-fade)" />)}
-      <path d="M192 175 C290 145 425 170 471 291 S437 408 557 447" stroke="#7fbbff" strokeOpacity=".14" strokeWidth="16" />
-      <path className={s.route} d="M192 175 C290 145 425 170 471 291 S437 408 557 447" stroke="#8fc9ff" strokeWidth="2" pathLength="1" />
-      <path d="M192 175 250 419 557 447M250 419 471 291" stroke="#83a4bd" strokeDasharray="3 8" />
-      <circle cx="471" cy="291" r="120" stroke="#87baf9" strokeOpacity=".08" /><circle cx="471" cy="291" r="170" stroke="#87baf9" strokeOpacity=".05" />
-      <path d="M660 160h14m-7-7v14M96 471h14m-7-7v14M680 512h14m-7-7v14" stroke="#aac2dc" strokeOpacity=".5" />
+      <path d="M192 175 C290 145 425 170 471 291 S437 408 557 447" stroke="#b3b3b3" strokeOpacity=".14" strokeWidth="16" />
+      <path className={s.route} d="M192 175 C290 145 425 170 471 291 S437 408 557 447" stroke="var(--v-signal, #b9212d)" strokeWidth="2" pathLength="1" />
+      <path d="M192 175 250 419 557 447M250 419 471 291" stroke="#9f9f9f" strokeDasharray="3 8" />
+      <circle cx="471" cy="291" r="120" stroke="#b4b4b4" strokeOpacity=".08" /><circle cx="471" cy="291" r="170" stroke="#b4b4b4" strokeOpacity=".05" />
+      <path d="M660 160h14m-7-7v14M96 471h14m-7-7v14M680 512h14m-7-7v14" stroke="#bfbfbf" strokeOpacity=".5" />
     </svg>
     <div className={`${s.node} ${s.air}`} style={{ "--node-delay": "150ms" } as CSSProperties}><div className={s.glyph}><SystemGlyph type="air" /></div><div className={s.caption}><span>01 / AIR</span><strong>Distance</strong></div></div>
     <div className={`${s.node} ${s.ground}`} style={{ "--node-delay": "300ms" } as CSSProperties}><div className={s.glyph}><SystemGlyph type="ground" /></div><div className={s.caption}><span>02 / GROUND</span><strong>Access</strong></div></div>

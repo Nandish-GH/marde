@@ -28,9 +28,9 @@ test("revised guides expose practical worksheets in HTML and Markdown", async ({
 });
 
 test("focused guides are discoverable, canonical and readable without JavaScript", async ({ page, request }) => {
-  await page.goto("/");
+  await page.goto("/research/");
   for (const slug of slugs) {
-    await expect(page.locator(`main a[href="/${slug}/"]`)).toHaveCount(1);
+    await expect(page.locator(`nav[aria-label="Response guides"] a[href="/${slug}/"]`)).toHaveCount(1);
     const response = await request.get(`/${slug}/`);
     expect(response.status()).toBe(200);
     const html = await response.text();
@@ -49,7 +49,7 @@ test("focused guides are discoverable, canonical and readable without JavaScript
     expect(meta!.length).toBeLessThanOrEqual(155);
     const issues = await new AxeBuilder({ page }).analyze();
     expect(issues.violations.filter(issue => ["critical", "serious"].includes(issue.impact || ""))).toEqual([]);
-    await page.goto("/");
+    await page.goto("/research/");
   }
 });
 

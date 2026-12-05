@@ -1,6 +1,6 @@
 .action{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:52px;padding:16px 22px;background:var(--v-blue);color:#fff;font:500 14px/1.2 var(--v-body);text-decoration:none;border:1px solid transparent;border-radius:2px;transition:background .2s,transform .2s;}
 .action svg{flex:none;transition:transform .2s;}
-.action:hover{background:#1f53bb;}
+.action:hover{background:#4f4f4f;}
 .action:hover svg{transform:translateX(3px);}
 .action:active{transform:translateY(1px);}
 .secondary{background:transparent;border-color:var(--v-rule);color:inherit;}
@@ -12,3 +12,4 @@
 .kicker i{width:6px;height:6px;display:block;background:var(--v-blue-light);}
 @media(max-width:600px){.action{gap:20px;min-height:50px;}.kicker{font-size:10px;letter-spacing:.1em;margin-bottom:22px;}}
 @media(prefers-reduced-motion:reduce){.action,.action svg{transition:none;}}
+.action:hover{background:#383836;color:white}.kicker{letter-spacing:.055em}.kicker i{display:none}

@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("homepage exposes research links and scanner-readable FAQ schema", async ({ page }) => {
+test("homepage exposes research links and organization and website schema", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Emergency robotics research. Evidence before claims." })).toBeVisible();
-  for (const [name, href] of [["Read the research", "/research/"], ["EMS requirements", "/ems-partners/"], ["Development status", "/updates/"]]) {
-    await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
+  await expect(page.getByRole("heading", { name: "The platform" })).toBeVisible();
+  for (const [name, href] of [["Read the research", "/research/"], ["Meet the team", "/team/"], ["Development status", "/updates/"]]) {
+    await expect(page.locator("main").getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
   }
   const entities = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(text => JSON.parse(text));
   expect(entities.map(item => item["@type"])).toEqual(["Organization", "WebSite", "FAQPage"]);
@@ -26,8 +26,6 @@ test("homepage exposes research links and scanner-readable FAQ schema", async ({
   const preferred = page.getByRole("link", { name: "Add MARDE as a preferred source", exact: true });
   await expect(preferred).toHaveAttribute("href", "https://www.google.com/preferences/source?q=mardeinc.com");
   await expect(preferred).toHaveAttribute("rel", "noopener noreferrer");
-  await expect(page.getByRole("heading", { name: "Teleoperated Ground. The final approach." })).toBeVisible();
-  await expect(page.getByRole("link", { name: "EMS evaluation guide", exact: true })).toHaveAttribute("href", "/for-ems-agencies/");
   expect(org.sameAs).toEqual([
     "https://www.instagram.com/marde.inc",
     "https://www.tiktok.com/@marde.inc",
@@ -36,12 +34,6 @@ test("homepage exposes research links and scanner-readable FAQ schema", async ({
     "https://wellfound.com/company/marde",
   ]);
   expect(website.publisher["@id"]).toBe(org["@id"]);
-  const faq = entities.find(item => item["@type"] === "FAQPage");
-  expect(faq.mainEntity).toHaveLength(4);
-  for (const item of faq.mainEntity) {
-    await expect(page.getByRole("button", { name: item.name })).toBeVisible();
-    expect(await page.locator("main").textContent()).toContain(item.acceptedAnswer.text);
-  }
 });
 
 test("research schema identifies the canonical article and its visible primary sources", async ({ page }) => {
@@ -85,15 +77,4 @@ test("new editorial pages have no serious accessibility violations", async ({ pa
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations.filter(item => ["serious", "critical"].includes(item.impact || ""))).toEqual([]);
   }
-});
-test("homepage accordion starts closed with answer text present in HTML", async ({ page, request }) => {
-  const html = await (await request.get("/")).text();
-  expect(html).toContain("MARDE has no deployed systems, announced commercial pilots");
-  await page.goto("/");
-  const trigger = page.getByRole("button", { name: "Can an EMS agency buy or deploy a MARDE system today?", exact: true });
-  await expect(trigger).toHaveAttribute("aria-expanded", "false");
-  const answer = page.getByText(/No\. MARDE has no deployed systems, announced commercial pilots/);
-  await expect(answer).toBeHidden();
-  await trigger.click();
-  await expect(answer).toBeVisible();
 });

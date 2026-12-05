@@ -1,20 +1,20 @@
-.scene{position:relative;min-width:0;aspect-ratio:1.14;isolation:isolate;color:#c6dcf4;}
-.atmosphere{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 56% 45%,#24446577,transparent 58%),radial-gradient(ellipse at 85% 25%,#364f762d,transparent 42%);}
+.scene{position:relative;min-width:0;aspect-ratio:1.14;isolation:isolate;color:#d9d9d9;}
+.atmosphere{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 56% 45%,#40404077,transparent 58%),radial-gradient(ellipse at 85% 25%,#4d4d4d2d,transparent 42%);}
 .terrain{width:112%;height:112%;position:absolute;left:-6%;top:-4%;}
 .route{stroke-dasharray:1;}
 .node{position:absolute;display:flex;align-items:center;gap:14px;}
-.glyph{width:100px;filter:drop-shadow(0 0 16px #5c9aff22);}
+.glyph{width:100px;filter:drop-shadow(0 0 16px #94949422);}
 .caption{display:flex;flex-direction:column;gap:7px;white-space:nowrap;}
-.caption span{font:10px var(--v-mono);letter-spacing:.06em;color:#8ea9c5;}
-.caption strong{font:400 19px var(--v-heading);color:#e2edfa;letter-spacing:-.02em;}
+.caption span{font:10px var(--v-mono);letter-spacing:.06em;color:#a5a5a5;}
+.caption strong{font:400 19px var(--v-heading);color:#ececec;letter-spacing:-.02em;}
 .air{left:9%;top:15%;}.air .glyph{width:135px;}
 .ground{left:48%;top:37%;}.ground .glyph{width:110px;}
 .nexus{left:18%;top:63%;}.nexus .glyph{width:76px;}
 .modules{left:64%;top:70%;}.modules .glyph{width:65px;}
 .modules .caption{gap:5px;}.modules .caption strong{font-size:17px;}
-.sceneLabel{position:absolute;top:0;left:0;display:flex;gap:14px;align-items:center;font:9px var(--v-mono);letter-spacing:.1em;color:#a4b6cb;}
+.sceneLabel{position:absolute;top:0;left:0;display:flex;gap:14px;align-items:center;font:9px var(--v-mono);letter-spacing:.1em;color:#b4b4b4;}
 .plus{font-size:18px;font-weight:300;}
-.scene .note{position:absolute;bottom:-10px;right:0;font:10px/1.5 var(--v-mono);color:#a5b4c7;margin:0;}
+.scene .note{position:absolute;bottom:-10px;right:0;font:10px/1.5 var(--v-mono);color:#b2b2b2;margin:0;}
 @keyframes draw{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
 @keyframes nodeIn{from{opacity:.45;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
 @media(max-width:1100px){.glyph{width:80px;}.air .glyph{width:110px;}.ground .glyph{width:90px;}.caption strong{font-size:16px;}.node{gap:7px;}.caption span{font-size:9px;}.modules{left:59%;}.modules .glyph{width:54px;}}

@@ -20,21 +20,19 @@ test("Technology Nexus preserves its anchor, hierarchy, and Human Authorization 
   await expect(page.getByText("Human authorization required")).toBeVisible();
 });
 
-test("Homepage Nexus keeps the approved coordination preview", async ({ page }) => {
+test("Homepage Nexus links to the coordination preview", async ({ page }) => {
   await page.goto("/#home-nexus");
   const nexus = page.locator("#home-nexus");
   await expect(nexus).toBeVisible();
-  await expect(nexus.getByRole("button", { name: "Human authorization 02" })).toBeVisible();
-  await expect(nexus.getByText("HUMAN-IN-THE-LOOP BY DESIGN", { exact: true })).toBeVisible();
+  await nexus.click();
+  await expect(page.locator("#nexus").getByRole("button", { name: "Human authorization 02" })).toBeVisible();
 });
 
-test("Homepage FAQ preserves accessible accordion state", async ({ page }) => {
+test("Homepage FAQ opens the dedicated answers page", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveClass(/marde-intro-complete/);
-  const first = page.getByRole("button", { name: "Which companies are developing AED delivery drones in New Jersey?" });
-  await expect(first).toHaveAttribute("aria-expanded", "false");
-  await first.click();
-  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await page.locator("#faq").getByRole("link", {name:"All questions"}).click();
+  await expect(page).toHaveURL(/\/faq\/$/);
 });
 
 test("mobile navigation is modal, keyboard dismissible, and restores focus", async ({ page, isMobile }) => {

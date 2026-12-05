@@ -1,0 +1,731 @@
+[
+  {
+    "width": 1440,
+    "route": "/",
+    "status": 200,
+    "h1": "Response starts\nbefore arrival.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/404/",
+    "status": 200,
+    "h1": "This page isn't here.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/aanya/",
+    "status": 200,
+    "h1": "Aanya Shah",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/about/",
+    "status": 200,
+    "h1": "About MARDE Inc.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/aed-delivery-before-ems-arrival/",
+    "status": 200,
+    "h1": "AED Delivery Before EMS Arrival",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/arjun/",
+    "status": 200,
+    "h1": "Arjun Muthuchetty",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/contact/",
+    "status": 200,
+    "h1": "The next step starts\nwith a conversation.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/drone-aed-delivery-new-jersey/",
+    "status": 200,
+    "h1": "Drone AED Delivery in New Jersey",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/ems-partners/",
+    "status": 200,
+    "h1": "EMS and public-safety research conversations",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/faq/",
+    "status": 200,
+    "h1": "Emergency-response robotics.\nQuestions for MARDE.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/for-ems-agencies/",
+    "status": 200,
+    "h1": "Drone AED Evaluation Guide for EMS Agencies",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/mission/",
+    "status": 200,
+    "h1": "What happens before\nhelp arrives matters.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/nandish/",
+    "status": 200,
+    "h1": "Nandish Panchal",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/privacy/",
+    "status": 200,
+    "h1": "Your information.\nA clear explanation.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/research/",
+    "status": 200,
+    "h1": "Emergency-response robotics research and guides",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/saathvika/",
+    "status": 200,
+    "h1": "Saathvika Beerelli",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/snehi/",
+    "status": 200,
+    "h1": "Snehi Patel",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/support/",
+    "status": 200,
+    "h1": "Help build\nwhat comes next.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/team/",
+    "status": 200,
+    "h1": "Different disciplines.\nA shared direction.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/technology/",
+    "status": 200,
+    "h1": "Distance. Access.\nOne coordinated system.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/teleoperated-ground-robot-emergency-response/",
+    "status": 200,
+    "h1": "Teleoperated Ground Robots for EMS",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/thank-you/",
+    "status": 200,
+    "h1": "The conversation\nstarts here.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/updates/",
+    "status": 200,
+    "h1": "MARDE development updates",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/research/aviation-pathway/",
+    "status": 200,
+    "h1": "Aviation readiness for an emergency robotics concept",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/research/drone-aed-evidence/",
+    "status": 200,
+    "h1": "Drone AED delivery: what evidence can and cannot establish",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/research/evaluating-early-stage-partners/",
+    "status": 200,
+    "h1": "How EMS agencies can evaluate an early-stage robotics partner",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/research/final-access/",
+    "status": 200,
+    "h1": "The final-access problem after aerial arrival",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/research/human-oversight/",
+    "status": 200,
+    "h1": "Human-in-the-loop robotics: define the decisions before the autonomy",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/research/response-gap/",
+    "status": 200,
+    "h1": "Reading CARES response-time data without overclaiming",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/technology/air/",
+    "status": 200,
+    "h1": "MARDE Air: Aerial transport for emergency-response robotics",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/technology/ground/",
+    "status": 200,
+    "h1": "MARDE Ground: Teleoperated ground robotics for final emergency access",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/technology/modules/",
+    "status": 200,
+    "h1": "MARDE Intervention Modules: Modular response payloads for an integrated robotics platform",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1440,
+    "route": "/technology/nexus/",
+    "status": 200,
+    "h1": "MARDE Nexus: Human-in-the-loop command software for Air–Ground coordination",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/",
+    "status": 200,
+    "h1": "Response starts\nbefore arrival.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/404/",
+    "status": 200,
+    "h1": "This page isn't here.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/aanya/",
+    "status": 200,
+    "h1": "Aanya Shah",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/about/",
+    "status": 200,
+    "h1": "About MARDE Inc.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/aed-delivery-before-ems-arrival/",
+    "status": 200,
+    "h1": "AED Delivery Before EMS Arrival",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/arjun/",
+    "status": 200,
+    "h1": "Arjun Muthuchetty",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/contact/",
+    "status": 200,
+    "h1": "The next step starts\nwith a conversation.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/drone-aed-delivery-new-jersey/",
+    "status": 200,
+    "h1": "Drone AED Delivery in New Jersey",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/ems-partners/",
+    "status": 200,
+    "h1": "EMS and public-safety research conversations",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/faq/",
+    "status": 200,
+    "h1": "Emergency-response robotics.\nQuestions for MARDE.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/for-ems-agencies/",
+    "status": 200,
+    "h1": "Drone AED Evaluation Guide for EMS Agencies",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/mission/",
+    "status": 200,
+    "h1": "What happens before\nhelp arrives matters.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/nandish/",
+    "status": 200,
+    "h1": "Nandish Panchal",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/privacy/",
+    "status": 200,
+    "h1": "Your information.\nA clear explanation.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/research/",
+    "status": 200,
+    "h1": "Emergency-response robotics research and guides",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/saathvika/",
+    "status": 200,
+    "h1": "Saathvika Beerelli",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/snehi/",
+    "status": 200,
+    "h1": "Snehi Patel",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/support/",
+    "status": 200,
+    "h1": "Help build\nwhat comes next.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/team/",
+    "status": 200,
+    "h1": "Different disciplines.\nA shared direction.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/technology/",
+    "status": 200,
+    "h1": "Distance. Access.\nOne coordinated system.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/teleoperated-ground-robot-emergency-response/",
+    "status": 200,
+    "h1": "Teleoperated Ground Robots for EMS",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/thank-you/",
+    "status": 200,
+    "h1": "The conversation\nstarts here.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/updates/",
+    "status": 200,
+    "h1": "MARDE development updates",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/research/aviation-pathway/",
+    "status": 200,
+    "h1": "Aviation readiness for an emergency robotics concept",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/research/drone-aed-evidence/",
+    "status": 200,
+    "h1": "Drone AED delivery: what evidence can and cannot establish",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/research/evaluating-early-stage-partners/",
+    "status": 200,
+    "h1": "How EMS agencies can evaluate an early-stage robotics partner",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/research/final-access/",
+    "status": 200,
+    "h1": "The final-access problem after aerial arrival",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/research/human-oversight/",
+    "status": 200,
+    "h1": "Human-in-the-loop robotics: define the decisions before the autonomy",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/research/response-gap/",
+    "status": 200,
+    "h1": "Reading CARES response-time data without overclaiming",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/technology/air/",
+    "status": 200,
+    "h1": "MARDE Air: Aerial transport for emergency-response robotics",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/technology/ground/",
+    "status": 200,
+    "h1": "MARDE Ground: Teleoperated ground robotics for final emergency access",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/technology/modules/",
+    "status": 200,
+    "h1": "MARDE Intervention Modules: Modular response payloads for an integrated robotics platform",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 390,
+    "route": "/technology/nexus/",
+    "status": 200,
+    "h1": "MARDE Nexus: Human-in-the-loop command software for Air–Ground coordination",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1024,
+    "route": "/",
+    "status": 200,
+    "h1": "Response starts\nbefore arrival.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1024,
+    "route": "/research/",
+    "status": 200,
+    "h1": "Emergency-response robotics research and guides",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1024,
+    "route": "/technology/",
+    "status": 200,
+    "h1": "Distance. Access.\nOne coordinated system.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1024,
+    "route": "/contact/",
+    "status": 200,
+    "h1": "The next step starts\nwith a conversation.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 1024,
+    "route": "/nandish/",
+    "status": 200,
+    "h1": "Nandish Panchal",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 768,
+    "route": "/",
+    "status": 200,
+    "h1": "Response starts\nbefore arrival.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 768,
+    "route": "/research/",
+    "status": 200,
+    "h1": "Emergency-response robotics research and guides",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 768,
+    "route": "/technology/",
+    "status": 200,
+    "h1": "Distance. Access.\nOne coordinated system.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 768,
+    "route": "/contact/",
+    "status": 200,
+    "h1": "The next step starts\nwith a conversation.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 768,
+    "route": "/nandish/",
+    "status": 200,
+    "h1": "Nandish Panchal",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 360,
+    "route": "/",
+    "status": 200,
+    "h1": "Response starts\nbefore arrival.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 360,
+    "route": "/research/",
+    "status": 200,
+    "h1": "Emergency-response robotics research and guides",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 360,
+    "route": "/technology/",
+    "status": 200,
+    "h1": "Distance. Access.\nOne coordinated system.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 360,
+    "route": "/contact/",
+    "status": 200,
+    "h1": "The next step starts\nwith a conversation.",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  },
+  {
+    "width": 360,
+    "route": "/nandish/",
+    "status": 200,
+    "h1": "Nandish Panchal",
+    "overflow": false,
+    "canvas": 0,
+    "models": []
+  }
+]
