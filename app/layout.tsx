@@ -7,7 +7,7 @@ import { Footer } from "../components/v2/footer";
 import { site } from "./content";
 import { ScrollTop } from "../components/v2/scroll-top";
 import { Header } from "../components/v2/header";
-import { Motion } from "../components/v2/motion";
+import { Motion, OpeningReveal } from "../components/v2/motion";
 import { canonicalSiteUrl, socialImage } from "./metadata";
 import { AnalyticsConsent } from "./analytics-consent";
 
@@ -51,6 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <Header />
 
+        <OpeningReveal />
         <Motion />
         <main id="main-content" tabIndex={-1}><PageSurface>{children}</PageSurface></main>
         <Footer />

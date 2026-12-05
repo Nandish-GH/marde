@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
@@ -42,4 +43,33 @@ export function Motion() {
     return()=>{dispose();reduce.removeEventListener("change",setup);fine.removeEventListener("change",setup);};
   },[pathname]);
   return <div className="v2-cursor" ref={cursor} aria-hidden="true"><span /><span /></div>;
+}
+
+export function OpeningReveal() {
+  const opening = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = document.documentElement;
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    // A profile-to-site client navigation must not introduce a fresh-load curtain.
+    if (root.dataset.openingConsumed || (navigation && new URL(navigation.name).pathname !== location.pathname)) return;
+    root.dataset.openingConsumed = "true";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const el = opening.current;
+    if (!el || reduce.matches || performance.now() > 1500) return;
+    el.dataset.running = "true";
+    const animation = el.animate([
+      { transform: "translateY(0)", offset: 0 },
+      { transform: "translateY(0)", offset: .53 },
+      { transform: "translateY(-102%)", offset: 1 },
+    ], { duration: 1150, easing: "cubic-bezier(.76,0,.24,1)" });
+    const logo = el.querySelector("img")!.animate([
+      { opacity: .3, transform: "translateY(8px)" }, { opacity: 1, transform: "none" },
+    ], { duration: 230, easing: "ease-out" });
+    const finish = () => { delete el.dataset.running; animation.cancel(); logo.cancel(); };
+    animation.finished.then(finish, () => {});
+    const preferenceChanged = () => { if (reduce.matches) finish(); };
+    reduce.addEventListener("change", preferenceChanged);
+    return () => { finish(); reduce.removeEventListener("change", preferenceChanged); };
+  }, []);
+  return <div className="v2-opening" ref={opening} aria-hidden="true"><Image src="/brand/marde-logo-horizontal-light.png" alt="" width={1002} height={227} unoptimized /></div>;
 }

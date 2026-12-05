@@ -23,11 +23,12 @@ test("current product studies load with honest concept descriptions", async ({ p
   }
 });
 
-test("page content opens directly on initial and client navigation", async ({ page }) => {
+test("logo pushes up on entry and stays dismissed on client navigation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/", { waitUntil: "commit" });
   const opening = page.locator(".v2-opening");
   await expect(page.locator("html")).not.toHaveClass(/lenis/);
+  await expect(opening).toHaveAttribute("data-running", "true");
   await expect(opening).toBeHidden();
   await page.getByRole("link", { name: "Explore the Technology", exact: true }).first().click();
   await expect(page).toHaveURL(/\/technology\//);
