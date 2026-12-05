@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Accordion } from "radix-ui";
 import { workflow } from "../../lib/content/v2";
 import { Arrow } from "./primitives";
@@ -26,35 +26,107 @@ function useSelectionMotion(selection: number) {
   return ref;
 }
 
-function useFlowMarker(active: number) {
+function useFlowMarker(active: number, onArrival: (selection: number) => void) {
   const ref = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(active);
+  const onArrivalRef = useRef(onArrival);
+  const moveRef = useRef<((selection: number, instant?: boolean) => void) | null>(null);
+
+  useEffect(() => {
+    activeRef.current = active;
+    onArrivalRef.current = onArrival;
+    moveRef.current?.(active);
+  }, [active, onArrival]);
+
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
     const marker = root.querySelector<HTMLElement>("[data-flow-marker]");
-    const move = () => {
-      const node = root.querySelector<HTMLElement>(`[data-flow-node="${active}"]`);
-      if (!marker || !node) return;
+    if (!marker) return;
+    const move = (selection: number, instant = false) => {
+      const node = root.querySelector<HTMLElement>(`[data-flow-node="${selection}"]`);
+      if (!node) return;
       const bounds = root.getBoundingClientRect();
       const target = node.getBoundingClientRect();
-      marker.style.transform = `translate(${target.left - bounds.left + target.width / 2}px, ${target.bottom - bounds.top + 7}px)`;
+      const transform = `translate(${target.left - bounds.left + target.width / 2}px, ${target.bottom - bounds.top + 7}px)`;
+      if (!marker.style.transform || instant || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        marker.style.transition = "none";
+        marker.style.transform = transform;
+        marker.getBoundingClientRect();
+        marker.style.removeProperty("transition");
+        onArrivalRef.current(activeRef.current);
+      } else {
+        marker.style.transform = transform;
+      }
     };
-    move();
-    const observer = new ResizeObserver(move);
+    const transitionEnd = (event: TransitionEvent) => {
+      if (event.target === marker && event.propertyName === "transform") onArrivalRef.current(activeRef.current);
+    };
+    moveRef.current = move;
+    root.addEventListener("transitionend", transitionEnd);
+    move(activeRef.current);
+    const observer = new ResizeObserver(() => move(activeRef.current, true));
     observer.observe(root);
-    return () => observer.disconnect();
-  }, [active]);
+    return () => {
+      moveRef.current = null;
+      observer.disconnect();
+      root.removeEventListener("transitionend", transitionEnd);
+    };
+  }, []);
   return ref;
 }
 
 export function ResponseSequence({dark=false}:{dark?:boolean}) {
   const [active, setActive] = useState(0);
-  const selection = useSelectionMotion(active);
-  const graphic = useFlowMarker(active);
+  const [displayed, setDisplayed] = useState(0);
+  const [detailVisible, setDetailVisible] = useState(true);
+  const activeRef = useRef(active);
+  const displayedRef = useRef(displayed);
+  const fadeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const markerArrived = useCallback((selection: number) => {
+    if (selection !== activeRef.current || selection === displayedRef.current) return;
+    if (fadeTimer.current) clearTimeout(fadeTimer.current);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      displayedRef.current = selection;
+      setDisplayed(selection);
+      setDetailVisible(true);
+      return;
+    }
+    setDetailVisible(false);
+    fadeTimer.current = setTimeout(() => {
+      if (selection !== activeRef.current) {
+        setDetailVisible(true);
+        return;
+      }
+      displayedRef.current = selection;
+      setDisplayed(selection);
+      requestAnimationFrame(() => {
+        if (selection === activeRef.current) setDetailVisible(true);
+      });
+    }, 75);
+  }, []);
+  const graphic = useFlowMarker(active, markerArrived);
+  useEffect(() => () => {
+    if (fadeTimer.current) clearTimeout(fadeTimer.current);
+  }, []);
+
+  const selectStep = (selection: number) => {
+    activeRef.current = selection;
+    if (fadeTimer.current) clearTimeout(fadeTimer.current);
+    fadeTimer.current = null;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      displayedRef.current = selection;
+      setDisplayed(selection);
+    }
+    setDetailVisible(true);
+    setActive(selection);
+  };
+
   return <div className={`${s.sequence} ${dark?s.darkSequence:""}`}>
     <div ref={graphic} className={s.flowGraphic} aria-hidden="true"><i className={s.flowMarker} data-flow-marker />{["dispatch","nexus","air","ground","modules","handoff"].map((type,i)=><div key={type} data-current={active===i} data-complete={active>i}><div data-flow-node={i}>{type==="dispatch"?<span>911</span>:type==="handoff"?<span>EMS</span>:<SystemGlyph type={type}/>}</div><span>{["Dispatch","Coordinate","Reach","Access","Extend","Handoff"][i]}</span></div>)}</div>
-    <ol className={s.sequenceSteps} aria-label="Conceptual response sequence">{workflow.map((step,i)=><li key={step.name} data-active={active===i}><button type="button" onClick={()=>setActive(i)} aria-pressed={active===i} aria-controls="response-detail"><span className={s.stepIndex}>0{i+1}</span><span className={s.stepName}>{step.name}</span><span className={s.stepAction}>{step.action}</span></button></li>)}</ol>
-    <div id="response-detail" ref={selection} className={s.sequenceDetail} aria-live="polite" aria-atomic="true"><span className={s.detailNumber}>0{active+1}</span><div><span className={s.conceptLabel}>CONCEPTUAL WORKFLOW / {workflow[active].action.toUpperCase()}</span><h3>{workflow[active].name}</h3><p>{workflow[active].text}</p></div><button onClick={()=>setActive((active+1)%workflow.length)} type="button" className={s.next} aria-label="Next response step"><Arrow /></button></div>
+    <ol className={s.sequenceSteps} aria-label="Conceptual response sequence">{workflow.map((step,i)=><li key={step.name} data-active={active===i}><button type="button" onClick={()=>selectStep(i)} aria-pressed={active===i} aria-controls="response-detail"><span className={s.stepIndex}>0{i+1}</span><span className={s.stepName}>{step.name}</span><span className={s.stepAction}>{step.action}</span></button></li>)}</ol>
+    <div id="response-detail" className={s.sequenceDetail} data-detail-visible={detailVisible} aria-live="polite" aria-atomic="true"><span className={s.detailNumber}>0{displayed+1}</span><div><span className={s.conceptLabel}>CONCEPTUAL WORKFLOW / {workflow[displayed].action.toUpperCase()}</span><h3>{workflow[displayed].name}</h3><p>{workflow[displayed].text}</p></div><button onClick={()=>selectStep((active+1)%workflow.length)} type="button" className={s.next} aria-label="Next response step"><Arrow /></button></div>
     <p className={s.sequenceNote}>Select a step to explore. This is the intended V1 workflow, not a live mission.</p>
     <div className="sr-only" data-markdown-content>{workflow.map(step=><p key={step.name}>{step.name}: {step.text}</p>)}</div>
   </div>;

@@ -5,6 +5,16 @@
 .neighborhood{position:relative;mix-blend-mode:multiply;margin:0}
 .neighborhood svg{position:absolute}.neighborhood img{width:100%;height:auto;display:block}
 .neighborhood .gateMask{position:absolute;inset:0;clip-path:inset(0 0 31% 0);filter:url(#paper-ink)}
+.neighborhood[data-route-supported="true"]>picture:not(.routeReveal) img{filter:url(#remove-route)}
+.neighborhood[data-route-supported="true"]>.gateMask img{filter:url(#remove-route)}
+.neighborhood .routeReveal{display:none;position:absolute;inset:0;mask:url(#handoff-route-mask);mask-size:100% 100%;mask-repeat:no-repeat}
+.neighborhood[data-route-supported="true"] .routeReveal{display:block}
+.neighborhood .routeReveal img{filter:url(#route-only)}
+.neighborhood .routeStroke{stroke-dashoffset:0}
+.neighborhood[data-route-reveal="preparing"] .routeStroke{stroke-dashoffset:1}
+@keyframes routeDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.neighborhood[data-route-reveal="revealing"] .routeStroke{animation:routeDraw 700ms linear forwards}
+@media(prefers-reduced-motion:reduce){.neighborhood .routeStroke{stroke-dashoffset:0!important;animation:none!important}}
 @media(max-width:740px){.publicationHero{grid-template-columns:1fr;padding-block:34px 22px;min-height:auto;gap:24px}.publicationHero h1{font-size:clamp(48px,11.7vw,78px)}}
 .neighborhood picture{display:block}.neighborhood .gateMask{pointer-events:none}
 
@@ -17,7 +27,6 @@
 .entry>svg:last-child{transition:transform .2s}.entry:is(:hover,:focus-visible) strong{text-decoration-color:currentColor}.entry:is(:hover,:focus-visible)>svg:last-child{transform:translate(2px,-2px)}
 .platform nav,.directory{display:flex;flex-wrap:wrap;gap:12px 24px;align-content:center}.platform nav{padding-top:18px;border-top:1px solid var(--v-rule)}
 .directory{border-top:1px solid var(--v-rule);padding:20px var(--v-gutter);font-size:14px}
-@media(prefers-reduced-motion:no-preference){.neighborhood{animation:inkReveal .55s ease-out both}@keyframes inkReveal{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}}
 @media(max-width:740px){.overview{grid-template-columns:1fr;gap:32px}.entry{grid-template-columns:30px 58px 1fr 16px;gap:12px}}
 
 .section{padding:clamp(36px,5vw,80px) var(--v-gutter);border-top:1px solid var(--v-rule)}

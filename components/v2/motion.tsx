@@ -49,13 +49,20 @@ export function OpeningReveal() {
   const opening = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = document.documentElement;
+    const markFinished = () => root.classList.add("marde-opening-finished");
     const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     // A profile-to-site client navigation must not introduce a fresh-load curtain.
-    if (root.dataset.openingConsumed || (navigation && new URL(navigation.name).pathname !== location.pathname)) return;
+    if (root.dataset.openingConsumed || (navigation && new URL(navigation.name).pathname !== location.pathname)) {
+      markFinished();
+      return;
+    }
     root.dataset.openingConsumed = "true";
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const el = opening.current;
-    if (!el || reduce.matches || performance.now() > 1500) return;
+    if (!el || reduce.matches || performance.now() > 1500) {
+      markFinished();
+      return;
+    }
     el.dataset.running = "true";
     const animation = el.animate([
       { transform: "translateY(0)", offset: 0 },
@@ -65,7 +72,7 @@ export function OpeningReveal() {
     const logo = el.querySelector("img")!.animate([
       { opacity: .3, transform: "translateY(8px)" }, { opacity: 1, transform: "none" },
     ], { duration: 230, easing: "ease-out" });
-    const finish = () => { delete el.dataset.running; animation.cancel(); logo.cancel(); };
+    const finish = () => { markFinished(); delete el.dataset.running; animation.cancel(); logo.cancel(); };
     animation.finished.then(finish, () => {});
     const preferenceChanged = () => { if (reduce.matches) finish(); };
     reduce.addEventListener("change", preferenceChanged);
