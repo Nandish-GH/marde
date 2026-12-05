@@ -46,6 +46,21 @@ test("shared page reveals run on scroll and respect reduced motion", async ({ pa
   await expect(page.locator("main [data-motion-state='pending']")).toHaveCount(0);
 });
 
+test("ambient background motion spans the site and respects reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  for (const route of ["/", "/nandish/"]) {
+    await page.goto(route);
+    await expect.poll(() => page.locator("body").evaluate(el => getComputedStyle(el, "::before").animationName))
+      .toBe("mardeAmbientDrift");
+    await expect.poll(() => page.locator("body").evaluate(el => getComputedStyle(el, "::before").pointerEvents))
+      .toBe("none");
+  }
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(() => page.locator("body").evaluate(el => getComputedStyle(el, "::before").animationName))
+    .toBe("none");
+});
+
 test("shared hover motion works without creating narrow-screen overflow", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === "mobile", "Hover is only available in fine-pointer contexts.");
   await page.setViewportSize({ width: 390, height: 844 });
@@ -53,5 +68,8 @@ test("shared hover motion works without creating narrow-screen overflow", async 
   const platformLink = page.locator("#system a").first();
   await platformLink.hover();
   await expect(platformLink).toHaveCSS("transform", /matrix/);
+  const footerLink = page.locator("footer nav a").first();
+  await footerLink.hover();
+  await expect(footerLink).toHaveCSS("transform", /matrix/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
