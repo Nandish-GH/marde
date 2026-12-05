@@ -42,7 +42,7 @@ test("runtime reduced motion resolves reveals, counters and interaction content"
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("html")).not.toHaveClass(/lenis/);
   await expect(page.locator(".v2-opening")).toBeHidden();
-  await expect(page.locator("[data-count]")).toHaveText(["6.4", "7.6", "50.2"]);
+  await page.locator("#workflow").click();
   await page.getByRole("button", { name: "Next response step" }).click();
   await expect(page.locator("#response-detail h3")).toBeVisible();
   await page.getByRole("button", { name: "Human authorization" }).click();

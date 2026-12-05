@@ -2,9 +2,9 @@
 
 ## Reading order
 
-The home page opens with the company purpose, development stage and a static ink drawing. The visible route ends at the front gate. A native anchor takes the reader directly to the operator-directed simulated mission. The header carries contact access at both desktop and phone widths.
+The home page opens with the company purpose, development stage and a static ink drawing. The visible route ends at the front gate. A link opens the operator-directed simulated mission on Technology. The header carries contact access at both desktop and phone widths.
 
-The platform overview pairs three-step concept sequences with approved explanatory copy. Research articles use a narrower reading measure, visible citations and related reading. Profiles retain vCard, share and scheduling actions. The contact and support layouts keep form feedback and the donation fallback adjacent to their controls.
+Home introduces Air, Ground, Nexus and Modules with four linked, illustrated entries. Technology holds the full sequence and Nexus controls. The Team directory uses the approved portrait and text entries for the other members. Research articles use a narrower reading measure, visible citations and related reading. Profiles retain vCard, share and scheduling actions. The contact and support layouts keep form feedback and the donation fallback adjacent to their controls.
 
 ## Materials
 
@@ -14,7 +14,7 @@ Paper #f3f3f0, ink #101010, charcoal #181817, rule #cececa and muted text #55555
 
 The approved illustration is supplied at 640 and 1200 pixels in WebP. Both picture layers resolve the same source. The upper layer applies a red-channel filter above the gate so the colored route stops before the porch. Keep both layers registered to the same aspect ratio and crop. New generated artwork requires separate visual approval.
 
-Native scrolling, an immediately visible heading and static stats support reading without animation. Workflow and FAQ controls provide local feedback. Reduce-motion users can read and operate the same content. The homepage has no 3D runtime. Technology sequences use ordered HTML lists, which also remain readable without JavaScript.
+Native scrolling, an immediately visible heading and a short illustration reveal keep the homepage readable from first paint. Platform links respond to keyboard focus and hover. On Technology, the route marker follows the selected workflow step. Reduce-motion users can read and operate the same content. The homepage has no 3D runtime. Technology sequences use ordered HTML lists, which also remain readable without JavaScript.
 
 ## Delivery
 

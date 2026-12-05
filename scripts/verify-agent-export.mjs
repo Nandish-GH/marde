@@ -27,12 +27,12 @@ for (const route of publicRoutes) {
     assert.match($('article').text().slice(0, 1100), /New Jersey/);
     assert.match($('article').text().slice(0, 1100), /pre-prototype/);
     assert.ok(pages[route.path].body.includes('pre-prototype'));
-    const home = load(await readFile('out/index.html', 'utf8'));
-    assert.ok(home(`main a[href="${route.path}"]`).length, `Homepage must expose ${route.path}`);
+    const library = load(await readFile('out/research/index.html', 'utf8'));
+    assert.ok(library(`main a[href="${route.path}"]`).length, `Research must expose ${route.path}`);
   }
   if (route.path === '/') {
-    assert.match(mainText, /outdoor AED and tourniquet delivery/);
-    assert.match(mainText, /training equipment/);
+    assert.match(mainText, /final outdoor approach/);
+    assert.match(mainText, /Training AED and tourniquet/);
   }
   if (route.path === '/technology/') {
     assert.match(mainText, /lower it from hover/);
@@ -89,12 +89,8 @@ for (const route of publicRoutes) {
     assert.match(org.description, /New Jersey/); assert.match(org.description, /Pre-prototype; no deployed systems/);
     assert.deepEqual(org.sameAs, ['https://www.instagram.com/marde.inc', 'https://www.tiktok.com/@marde.inc', 'https://www.crunchbase.com/organization/marde', 'https://www.linkedin.com/company/mardeinc/', 'https://wellfound.com/company/marde']);
     assert.ok($('footer').text().includes(org.name)); assert.ok($('footer').text().includes(org.contactPoint.email));
-    assert.deepEqual(graph.map(item => item['@type']), ['Organization', 'WebSite', 'FAQPage']);
-    const homeFaq = graph.find(item => item['@type'] === 'FAQPage');
-    assert.equal(homeFaq.mainEntity.length, 4);
-    for (const item of homeFaq.mainEntity) { assert.ok($('main').text().includes(item.name)); assert.ok($('main').text().includes(item.acceptedAnswer.text)); }
-    for (const path of ['/research/', '/ems-partners/', '/updates/']) assert.ok($(`main a[href="${path}"]`).length);
-    for (const phrase of ['simulated EMS handoff', 'Can an EMS agency buy or deploy a MARDE system today?']) assert.ok(pages['/'].body.includes(phrase));
+    assert.deepEqual(graph.map(item => item['@type']), ['Organization', 'WebSite']);
+    for (const path of ['/research/', '/team/', '/updates/', '/technology/#workflow', '/faq/', '/contact/']) assert.ok($(`main a[href="${path}"]`).length);
   }
   if (route.index === false) assert.match($('meta[name="robots"]').attr('content'), /noindex/);
   if (route.index === false) {

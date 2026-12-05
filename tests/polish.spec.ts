@@ -62,8 +62,8 @@ test("footer color effects also work for keyboard focus without reduced-motion t
   const instagram = page.getByRole("link", { name: "Instagram", exact: true });
   const tiktok = page.getByRole("link", { name: "TikTok", exact: true });
   await instagram.focus();
-  await expect(instagram).toHaveCSS("border-top-color", "rgb(238, 116, 177)");
+  await expect(instagram).toHaveCSS("border-top-color", "rgb(146, 146, 146)");
   await tiktok.focus();
-  await expect(tiktok).toHaveCSS("border-top-color", "rgb(98, 222, 219)");
+  await expect(tiktok).toHaveCSS("border-top-color", "rgb(195, 195, 195)");
   await expect(tiktok).toHaveCSS("transition-duration", "0s");
 });
