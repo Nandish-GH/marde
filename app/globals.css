@@ -50,6 +50,4 @@ button:disabled{cursor:not-allowed;opacity:.55;}
   body :where(a,button,summary)>svg{transition:transform .24s var(--v-ease),filter .24s var(--v-ease);}
   body :where(a,button):is(:hover,:focus-visible)>svg:last-child{transform:translate(3px,-2px);}
   body :where(a,button,summary):is(:hover,:focus-visible)>svg:first-child:not(:last-child){transform:scale(1.08) rotate(-4deg);filter:drop-shadow(0 3px 8px rgb(49 95 130 / .28));}
-  .v2-shell :where([data-reveal="stat"],[data-reveal="roadmap"]){transition:transform .3s var(--v-ease),border-color .3s var(--v-ease),box-shadow .3s var(--v-ease);}
-  .v2-shell :where([data-reveal="stat"],[data-reveal="roadmap"]):hover{transform:translateY(-4px);border-color:#7893a6;box-shadow:0 12px 30px rgb(30 57 75 / .08);}
 }

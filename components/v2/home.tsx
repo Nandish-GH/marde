@@ -4,7 +4,7 @@ import { HandoffIllustration } from "./handoff-illustration";
 import { responseStats, faqs } from "../../lib/content/v2";
 import { Questions } from "./interactions";
 import { Arrow, Kicker } from "./primitives";
-import { SystemGlyph } from "./system-art";
+import { SystemGlyph } from "./system-glyph";
 import s from "./home.module.css";
 
 const platform = [

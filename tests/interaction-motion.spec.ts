@@ -64,6 +64,34 @@ test("ambient background motion spans the site and respects reduced motion", asy
     .toBe("none");
 });
 
+test("response statistics count up and roadmap steps reveal as they enter the viewport", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+
+  const firstStat = page.locator("article[data-reveal='stat']").first();
+  const firstCount = firstStat.locator("[data-count]");
+  await expect(firstStat).toHaveAttribute("data-motion-state", "pending");
+  await expect(firstCount).toHaveText("6.4");
+  await firstStat.scrollIntoViewIfNeeded();
+  await expect(firstStat).toHaveAttribute("data-motion-state", "visible");
+  await expect.poll(async () => Number(await firstCount.textContent())).toBeGreaterThan(0);
+  await expect(firstCount).toHaveText("6.4", { timeout: 3000 });
+
+  const finalStep = page.locator("li[data-reveal='roadmap']").last();
+  await expect(finalStep).toHaveAttribute("data-motion-state", "pending");
+  await finalStep.scrollIntoViewIfNeeded();
+  await expect(finalStep).toHaveAttribute("data-motion-state", "visible");
+  await expect.poll(() => finalStep.evaluate(el =>
+    Math.abs(parseFloat(getComputedStyle(el, "::before").width) - el.getBoundingClientRect().width)))
+    .toBeLessThan(1);
+});
+
+test("technology page omits the removed integrated-response concept illustration", async ({ page }) => {
+  await page.goto("/technology/");
+  await expect(page.locator("[data-system-art]")).toHaveCount(0);
+  await expect(page.getByText("INTEGRATED RESPONSE ARCHITECTURE", { exact: true })).toHaveCount(0);
+});
+
 test("shared hover motion works without creating narrow-screen overflow", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === "mobile", "Hover is only available in fine-pointer contexts.");
   await page.setViewportSize({ width: 390, height: 844 });
@@ -74,5 +102,11 @@ test("shared hover motion works without creating narrow-screen overflow", async 
   const footerLink = page.locator("footer nav a").first();
   await footerLink.hover();
   await expect(footerLink).toHaveCSS("transform", /matrix/);
+  const instagram = page.getByRole("link", { name: "Instagram", exact: true });
+  const tiktok = page.getByRole("link", { name: "TikTok", exact: true });
+  await instagram.hover();
+  await expect(instagram).toHaveCSS("border-top-color", "rgb(143, 197, 242)");
+  await tiktok.hover();
+  await expect(tiktok).toHaveCSS("border-top-color", "rgb(185, 33, 45)");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

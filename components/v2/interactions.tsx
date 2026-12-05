@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Accordion } from "radix-ui";
 import { workflow } from "../../lib/content/v2";
 import { Arrow } from "./primitives";
-import { SystemGlyph } from "./system-art";
+import { SystemGlyph } from "./system-glyph";
 
 import s from "./interactions.module.css";
 

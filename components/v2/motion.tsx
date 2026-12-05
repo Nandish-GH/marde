@@ -9,12 +9,38 @@ export function Motion() {
   useEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const fine = matchMedia("(hover: hover) and (pointer: fine)");
+    const countFrames = new Map<HTMLElement, number>();
     let dispose = () => {};
+    const finalCounts = () => {
+      countFrames.forEach(cancelAnimationFrame);
+      countFrames.clear();
+      document.querySelectorAll<HTMLElement>("[data-count]").forEach(el => { el.textContent = el.dataset.count!; });
+    };
+    const animateCount = (el: HTMLElement) => {
+      const raw = el.dataset.count!;
+      const value = Number(raw);
+      const precision = raw.includes(".") ? raw.length - raw.indexOf(".") - 1 : 0;
+      const previousFrame = countFrames.get(el);
+      if (previousFrame !== undefined) cancelAnimationFrame(previousFrame);
+      const started = performance.now();
+      el.textContent = (0).toFixed(precision);
+      const tick = (now: number) => {
+        const progress = Math.min((now - started) / 1350, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = (value * eased).toFixed(precision);
+        if (progress < 1) {
+          countFrames.set(el, requestAnimationFrame(tick));
+        } else {
+          el.textContent = raw;
+          countFrames.delete(el);
+        }
+      };
+      countFrames.set(el, requestAnimationFrame(tick));
+    };
     const setup = () => {
       dispose();
       const root = document.documentElement;
       const cleanups: (()=>void)[] = [];
-      const finalCounts = () => document.querySelectorAll<HTMLElement>("[data-count]").forEach(el=>{el.textContent=el.dataset.count!;});
       root.classList.add("marde-intro-complete");
       const motionElements = document.querySelectorAll<HTMLElement>("main:not([data-profile]) section, main:not([data-profile]) article, main:not([data-profile]) header[data-reveal], main:not([data-profile]) form, main:not([data-profile]) [data-reveal]");
       if (reduce.matches || !("IntersectionObserver" in window)) {
@@ -22,12 +48,16 @@ export function Motion() {
           el.dataset.motionState = "visible";
           el.style.removeProperty("--marde-motion-order");
         });
+        finalCounts();
       } else {
         const observer = new IntersectionObserver(entries => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
             const element = entry.target as HTMLElement;
             element.dataset.motionState = "visible";
+            if (element.matches('[data-reveal="stat"]')) {
+              element.querySelectorAll<HTMLElement>("[data-count]").forEach(animateCount);
+            }
             observer.unobserve(element);
           }
         }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
@@ -44,6 +74,11 @@ export function Motion() {
             el.style.removeProperty("--marde-motion-order");
           });
           root.classList.remove("marde-motion-ready");
+        });
+        cleanups.push(() => {
+          countFrames.forEach(cancelAnimationFrame);
+          countFrames.clear();
+          finalCounts();
         });
       }
       const scrollHeader = () => document.querySelector<HTMLElement>("[data-v2-header]")?.setAttribute("data-scrolled", String(window.scrollY>30));
