@@ -31,7 +31,7 @@ test("Homepage Nexus links to the coordination preview", async ({ page }) => {
 test("Homepage FAQ opens the dedicated answers page", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveClass(/marde-intro-complete/);
-  await page.locator("#faq-heading").click();
+  await page.locator("#faq").getByRole("link", {name:"All questions"}).click();
   await expect(page).toHaveURL(/\/faq\/$/);
 });
 
@@ -85,9 +85,9 @@ test("SEO metadata and public integration surfaces remain intact", async ({ page
   }
 
   await page.goto("/");
-  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(3);
   const structuredData = await page.locator('script[type="application/ld+json"]').allTextContents();
-  expect(structuredData.map(item => JSON.parse(item)["@type"])).toEqual(["Organization", "WebSite"]);
+  expect(structuredData.map(item => JSON.parse(item)["@type"])).toEqual(["Organization", "WebSite", "FAQPage"]);
 
   await page.goto("/technology/");
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);

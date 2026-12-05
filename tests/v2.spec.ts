@@ -27,7 +27,7 @@ test('V2 menus, keyboard focus, reduced-motion changes and contact failure recov
   const trigger=page.getByRole('button',{name:'Open main navigation'});await trigger.click();
   await expect(page.getByRole('dialog',{name:'Navigation'})).toBeVisible();await page.keyboard.press('Escape');await expect(trigger).toBeFocused();
   await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('html')).not.toHaveClass(/lenis/);await expect(page.locator('.v2-opening')).toBeHidden();
-  await page.locator("#faq-heading").click();await expect(page).toHaveURL(/\/faq\/$/);
+  await page.locator("#faq").getByRole("link", {name:"All questions"}).click();await expect(page).toHaveURL(/\/faq\/$/);
   await page.goto('/contact/');await page.route('https://formspree.io/**',route=>route.fulfill({status:503,body:'unavailable'}));
   await page.getByLabel('Name',{exact:true}).fill('QA Test');await page.getByLabel('Email',{exact:true}).fill('qa@example.com');await page.getByLabel('What would you like to discuss?').fill('Test intercepted locally. Do not send.');
   await page.getByRole('button',{name:'Send message'}).click();await expect(page.locator('form').getByRole('alert')).toContainText('could not be sent');await expect(page.getByLabel('Name',{exact:true})).toHaveValue('QA Test');

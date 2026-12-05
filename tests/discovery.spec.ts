@@ -4,11 +4,11 @@ import AxeBuilder from "@axe-core/playwright";
 test("homepage exposes research links and organization and website schema", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "The platform" })).toBeVisible();
-  for (const [name, href] of [["Read the research", "/research/"], ["Meet the team", "/team/"], ["Development updates", "/updates/"]]) {
+  for (const [name, href] of [["Read the research", "/research/"], ["Meet the team", "/team/"], ["Development status", "/updates/"]]) {
     await expect(page.locator("main").getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
   }
   const entities = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(text => JSON.parse(text));
-  expect(entities.map(item => item["@type"])).toEqual(["Organization", "WebSite"]);
+  expect(entities.map(item => item["@type"])).toEqual(["Organization", "WebSite", "FAQPage"]);
   const org = entities.find(item => item["@type"] === "Organization");
   const website = entities.find(item => item["@type"] === "WebSite");
   expect(org.name).toBe("MARDE Inc.");

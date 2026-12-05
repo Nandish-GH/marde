@@ -89,7 +89,7 @@ for (const route of publicRoutes) {
     assert.match(org.description, /New Jersey/); assert.match(org.description, /Pre-prototype; no deployed systems/);
     assert.deepEqual(org.sameAs, ['https://www.instagram.com/marde.inc', 'https://www.tiktok.com/@marde.inc', 'https://www.crunchbase.com/organization/marde', 'https://www.linkedin.com/company/mardeinc/', 'https://wellfound.com/company/marde']);
     assert.ok($('footer').text().includes(org.name)); assert.ok($('footer').text().includes(org.contactPoint.email));
-    assert.deepEqual(graph.map(item => item['@type']), ['Organization', 'WebSite']);
+    assert.deepEqual(graph.map(item => item['@type']), ['Organization', 'WebSite', 'FAQPage']);
     for (const path of ['/research/', '/team/', '/updates/', '/technology/#workflow', '/faq/', '/contact/']) assert.ok($(`main a[href="${path}"]`).length);
   }
   if (route.index === false) assert.match($('meta[name="robots"]').attr('content'), /noindex/);
