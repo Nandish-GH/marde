@@ -31,3 +31,27 @@ test("platform links expose their focus treatment", async ({page}) => {
   await expect(air).toBeFocused();
   await expect(air.locator('strong')).toHaveCSS('text-decoration-color', await air.evaluate(el => getComputedStyle(el).color));
 });
+
+test("shared page reveals run on scroll and respect reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/mission/");
+  const sections = page.locator("main section");
+  await expect(sections.first()).toHaveAttribute("data-motion-state", "visible");
+  await expect(sections.last()).toHaveAttribute("data-motion-state", "pending");
+  await sections.last().scrollIntoViewIfNeeded();
+  await expect(sections.last()).toHaveAttribute("data-motion-state", "visible");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/mission/");
+  await expect(page.locator("main [data-motion-state='pending']")).toHaveCount(0);
+});
+
+test("shared hover motion works without creating narrow-screen overflow", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile", "Hover is only available in fine-pointer contexts.");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const platformLink = page.locator("#system a").first();
+  await platformLink.hover();
+  await expect(platformLink).toHaveCSS("transform", /matrix/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

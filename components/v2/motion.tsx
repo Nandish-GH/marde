@@ -16,6 +16,36 @@ export function Motion() {
       const cleanups: (()=>void)[] = [];
       const finalCounts = () => document.querySelectorAll<HTMLElement>("[data-count]").forEach(el=>{el.textContent=el.dataset.count!;});
       root.classList.add("marde-intro-complete");
+      const motionElements = document.querySelectorAll<HTMLElement>("main:not([data-profile]) section, main:not([data-profile]) article, main:not([data-profile]) header[data-reveal], main:not([data-profile]) form, main:not([data-profile]) [data-reveal]");
+      if (reduce.matches || !("IntersectionObserver" in window)) {
+        motionElements.forEach(el => {
+          el.dataset.motionState = "visible";
+          el.style.removeProperty("--marde-motion-order");
+        });
+      } else {
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const element = entry.target as HTMLElement;
+            element.dataset.motionState = "visible";
+            observer.unobserve(element);
+          }
+        }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+        motionElements.forEach((el, index) => {
+          el.style.setProperty("--marde-motion-order", String(index % 5));
+          el.dataset.motionState = "pending";
+          observer.observe(el);
+        });
+        root.classList.add("marde-motion-ready");
+        cleanups.push(() => {
+          observer.disconnect();
+          motionElements.forEach(el => {
+            el.dataset.motionState = "visible";
+            el.style.removeProperty("--marde-motion-order");
+          });
+          root.classList.remove("marde-motion-ready");
+        });
+      }
       const scrollHeader = () => document.querySelector<HTMLElement>("[data-v2-header]")?.setAttribute("data-scrolled", String(window.scrollY>30));
       scrollHeader();
       window.addEventListener("scroll",scrollHeader,{passive:true});
