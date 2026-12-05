@@ -8,12 +8,15 @@ test("flow marker travels between selected steps and follows responsive layout",
   await page.waitForTimeout(600);
   const start = await marker.evaluate(el => el.getBoundingClientRect().x);
   await page.getByRole("button", { name: "03 MARDE Air Reach", exact: true }).click();
-  await page.waitForTimeout(120);
+  await expect.poll(() => marker.evaluate(el => el.getBoundingClientRect().x), { timeout: 1000 })
+    .not.toBe(start);
   const midway = await marker.evaluate(el => el.getBoundingClientRect().x);
-  await page.waitForTimeout(550);
+  const destination = await page.locator("[data-flow-node='2']").evaluate(el => el.getBoundingClientRect().x + el.getBoundingClientRect().width / 2);
+  await page.waitForTimeout(600);
   const end = await marker.evaluate(el => el.getBoundingClientRect().x);
   expect(midway).toBeGreaterThan(start);
-  expect(midway).toBeLessThan(end);
+  expect(midway).toBeLessThan(destination);
+  expect(Math.abs(end - destination)).toBeLessThan(2);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(600);
   const alignment = await page.locator("[data-flow-node='2']").evaluate(el => {
