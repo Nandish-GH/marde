@@ -5,7 +5,12 @@ import { publicRoutes } from '../lib/public-routes.mjs';
 const pages = JSON.parse(await readFile('worker/generated/pages.json', 'utf8'));
 const sitemap = load(await readFile('out/sitemap.xml', 'utf8'), { xmlMode: true });
 const entries = sitemap('url loc').map((_, el) => sitemap(el).text()).get();
-assert.equal(entries.length, publicRoutes.filter(route => route.index !== false).length);
+const indexable = publicRoutes.filter(route => route.index !== false);
+assert.deepEqual(entries.slice().sort(), indexable.map(route => 'https://mardeinc.com' + route.path).sort());
+assert.equal(new Set(entries).size, entries.length, 'Duplicate sitemap URL');
+const titles = new Set();
+const descriptions = new Set();
+const fonts = new Set();
 assert.ok(!entries.some(url => /thank-you|contacts|nandish/.test(url)));
 const registry = new Set(publicRoutes.map(route => route.path));
 for (const route of publicRoutes) {
@@ -15,6 +20,21 @@ for (const route of publicRoutes) {
   const $ = load(html);
   for (const image of $('img').toArray()) {
     assert.ok($(image).attr('alt') !== undefined, `${route.path}: image missing alt attribute`);
+  }
+  if (route.index !== false) {
+    for (const meta of $('meta[name="robots"],meta[name="googlebot"]').toArray()) {
+      assert.doesNotMatch($(meta).attr('content') || '', /\b(noindex|none)\b/i, route.path);
+    }
+    const title = $('title').text().trim();
+    const description = $('meta[name="description"]').attr('content')?.trim();
+    assert.ok(title && !titles.has(title), 'Missing or duplicate title on ' + route.path);
+    assert.ok(description && !descriptions.has(description), 'Missing or duplicate description on ' + route.path);
+    titles.add(title);
+    descriptions.add(description);
+  }
+  for (const link of $('link[as="font"][href]').toArray()) {
+    const url = new URL($(link).attr('href'), 'https://mardeinc.com' + route.path);
+    if (url.origin === 'https://mardeinc.com') fonts.add(url.pathname);
   }
   const mainText = $('main').text();
   if (['/drone-aed-delivery-new-jersey/', '/teleoperated-ground-robot-emergency-response/', '/aed-delivery-before-ems-arrival/', '/for-ems-agencies/'].includes(route.path)) {
@@ -118,6 +138,7 @@ for (const route of publicRoutes) {
     assert.ok(article.find('a[href^="https://"]').length);
   }
 }
+for (const font of fonts) await access(`out${font}`);
 const llms = await readFile('out/llms.txt', 'utf8');
 assert.match(llms, /^# MARDE Inc\.\n\n> /); assert.match(llms, /When to use MARDE/); assert.match(llms, /no public mission API/i);
 for (const match of llms.matchAll(/\]\((https:\/\/mardeinc.com[^)]*)\)/g)) assert.ok(registry.has(new URL(match[1]).pathname.replace(/index\.md$/, "")));
