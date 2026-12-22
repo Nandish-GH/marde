@@ -23,11 +23,12 @@ export function ShareButton({ title, text, url, className, children }: {
       announce("Link copied");
     } catch {
       // A selectable link also works when browser clipboard permissions are denied.
+      if (timer.current) clearTimeout(timer.current);
       setStatus("Copy this link:");
     }
   }
   return <>
-    <button className={className} type="button" onClick={share}>{children}</button>
+    <button data-js-only className={className} type="button" onClick={share}>{children}</button>
     <div className="contact-share-status" role="status" aria-live="polite">
       {status}{status === "Copy this link:" && <input aria-label="Profile link to copy" readOnly value={url} onFocus={(event) => event.target.select()} />}
     </div>

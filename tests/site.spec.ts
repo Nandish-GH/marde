@@ -56,7 +56,7 @@ test("representative pages have no serious automated accessibility violations", 
       await section.scrollIntoViewIfNeeded();
       await page.waitForTimeout(120);
     }
-    const results = await new AxeBuilder({ page }).exclude("stripe-buy-button").analyze();
+    const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations.filter((violation) => ["critical", "serious"].includes(violation.impact ?? ""))).toEqual([]);
   }
 });
@@ -93,7 +93,7 @@ test("SEO metadata and public integration surfaces remain intact", async ({ page
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
 
   await page.goto("/support/");
-  await expect(page.getByRole("link", { name: "Support MARDE R&D", exact: true })).toHaveAttribute("href", /^https:\/\/donate\.stripe\.com\//);
+  await expect(page.getByRole("link", { name: "Donate on GoFundMe", exact: true })).toHaveAttribute("href", "https://www.gofundme.com/f/help-marde-build-the-future-of-emergency-response");
   const ids = await page.locator("[id]").evaluateAll((elements) => elements.map((element) => element.id));
   expect(new Set(ids).size).toBe(ids.length);
 

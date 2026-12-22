@@ -7,7 +7,7 @@ Reviewed October 13, 2026 (America/New_York). This document records project cons
 - Next.js App Router exports static HTML to `out/`. There is no application database, authentication system, mission API, or production Node server.
 - Cloudflare Worker content negotiation serves generated Markdown or forwards to GitHub Pages. Preserve `Vary: Accept`, variant cache isolation, canonical redirects, HEAD behavior, conditional responses, and noindex contact cards.
 - `lib/public-routes.mjs` is the route registry. `scripts/generate-agent-content.mjs` builds Markdown, sitemap and `llms.txt` from the export. Avoid separate manually maintained copies of public facts.
-- Formspree processes contact submissions. Stripe processes payments externally. Formspree IDs, Stripe publishable keys and payment links are public configuration, not secret credentials. Never add secret keys to `NEXT_PUBLIC_*` variables.
+- Formspree processes contact submissions. GoFundMe handles contributions on its hosted campaign page. The Formspree ID and campaign link are public configuration. Never add secret keys to `NEXT_PUBLIC_*` variables.
 - Analytics is optional and starts after consent. Do not introduce tracking before consent.
 - Keep MARDE's existing design. The company is pre-prototype; concept artwork and external research must not be described as deployed products or MARDE test results.
 

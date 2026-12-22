@@ -22,6 +22,10 @@ test("every profile is usable, excluded from search and contains only approved c
     await expect(page.locator("nav,footer")).toHaveCount(0);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content","noindex, nofollow");
     expect(sitemap).not.toContain(`/${person.slug}`);
+    const personSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').first().innerText());
+    expect(personSchema.jobTitle).toBe(person.role);
+    expect(personSchema.name).toBe(person.name);
+    await expect(page.getByRole("link",{name:"Support MARDE",exact:true})).toHaveAttribute("href","https://www.gofundme.com/f/help-marde-build-the-future-of-emergency-response");
     const downloaded=page.waitForEvent("download");await page.getByRole("link",{name:"ADD TO CONTACTS"}).click();expect((await downloaded).suggestedFilename()).toBe(`${person.slug}.vcf`);
     const card=await(await request.get(`/contacts/${person.slug}.vcf`)).text();
     expect(card).toContain(`FN:${person.name}`);expect(card).toContain(`TITLE:${person.role}`);expect(card).toContain("END:VCARD");

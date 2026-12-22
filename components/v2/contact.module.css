@@ -20,3 +20,5 @@
 @media(max-width:600px){.form{padding:22px 18px;}.note{margin-top:26px;padding-top:18px;}.note>p:first-of-type{display:none;}.contact{gap:28px;}.context p{font-size:13px;}}
 @media(prefers-reduced-motion:reduce){.context summary svg,.form input,.form select,.form textarea{transition:none;}}
 .form input,.form textarea,.form select{border-radius:0}.form label{font-family:var(--v-mono)}.intro h1{font-weight:500}.note{border-color:var(--v-rule)}
+
+.privacy a{display:inline-flex;align-items:center;min-height:44px}.success h2:focus{outline-offset:4px}

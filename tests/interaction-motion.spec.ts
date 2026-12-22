@@ -49,13 +49,13 @@ test("shared page reveals run on scroll and respect reduced motion", async ({ pa
   await expect(page.locator("main [data-motion-state='pending']")).toHaveCount(0);
 });
 
-test("ambient background motion spans the site and respects reduced motion", async ({ page }) => {
+test("background remains static with both motion preferences", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   for (const route of ["/", "/nandish/"]) {
     await page.goto(route);
     await expect.poll(() => page.locator("body").evaluate(el => getComputedStyle(el, "::before").animationName))
-      .toBe("mardeAmbientDrift");
-    await expect.poll(() => page.locator("body").evaluate(el => getComputedStyle(el, "::before").pointerEvents))
+      .toBe("none");
+    await expect.poll(() => page.locator("body").evaluate(el => getComputedStyle(el, "::before").content))
       .toBe("none");
   }
 
@@ -98,15 +98,17 @@ test("shared hover motion works without creating narrow-screen overflow", async 
   await page.goto("/");
   const platformLink = page.locator("#system a").first();
   await platformLink.hover();
-  await expect(platformLink).toHaveCSS("transform", /matrix/);
+  await expect(platformLink).toHaveCSS("transform", "none");
+  await expect(platformLink.locator("svg").last()).toHaveCSS("transform", /matrix/);
   const footerLink = page.locator("footer nav a").first();
   await footerLink.hover();
-  await expect(footerLink).toHaveCSS("transform", /matrix/);
+  await expect(footerLink).toHaveCSS("transform", "none");
+  await expect(footerLink).toHaveCSS("text-decoration-line","underline");
   const instagram = page.getByRole("link", { name: "Instagram", exact: true });
   const tiktok = page.getByRole("link", { name: "TikTok", exact: true });
   await instagram.hover();
-  await expect(instagram).toHaveCSS("border-top-color", "rgb(143, 197, 242)");
+  await expect(instagram).toHaveCSS("border-top-color", "rgb(243, 243, 240)");
   await tiktok.hover();
-  await expect(tiktok).toHaveCSS("border-top-color", "rgb(185, 33, 45)");
+  await expect(tiktok).toHaveCSS("border-top-color", "rgb(243, 243, 240)");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

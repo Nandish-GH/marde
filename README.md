@@ -33,7 +33,7 @@ The static export also includes a custom `404.html`, `robots.txt`, `sitemap.xml`
 - Tailwind CSS plus MARDE's custom CSS design system
 - Anime.js and Lenis for site motion
 - Formspree for contact and email-update forms
-- Stripe for external donation processing
+- GoFundMe for external fundraising
 - Optional Google Analytics 4 and Google Search Console verification
 - GitHub Actions, GitHub Pages, and Cloudflare DNS
 
@@ -65,9 +65,6 @@ Copy `.env.example` to `.env.local` for local overrides. None of the committed v
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Canonical production origin used for metadata |
-| `NEXT_PUBLIC_STRIPE_DONATION_URL` | Public Stripe donation URL |
-| `NEXT_PUBLIC_STRIPE_BUY_BUTTON_ID` | Public Stripe Buy Button identifier |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Public Stripe publishable key used by the Buy Button |
 | `NEXT_PUBLIC_FORMSPREE_FORM_ID` | Public Formspree identifier used by both forms |
 | `NEXT_PUBLIC_BASE_PATH` | Optional subpath deployment prefix; blank for `mardeinc.com` |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional GA4 ID; no analytics script is rendered when blank |

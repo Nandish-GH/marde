@@ -20,7 +20,7 @@ test("revised guides expose practical worksheets in HTML and Markdown", async ({
     expect(html).toContain(heading);
     expect(html).toMatch(/<ol\b/);
     expect(html).toContain(detail);
-    expect(html).toMatch(/datetime="2026-12-03"/i);
+    expect(html).toMatch(/datetime="2026-12-14"/i);
     const markdown = await (await request.get(`/${slug}/index.md`)).text();
     expect(markdown).toContain(heading);
     expect(markdown).toContain(detail);

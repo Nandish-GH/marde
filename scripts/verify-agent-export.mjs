@@ -8,6 +8,7 @@ const entries = sitemap('url loc').map((_, el) => sitemap(el).text()).get();
 const indexable = publicRoutes.filter(route => route.index !== false);
 assert.deepEqual(entries.slice().sort(), indexable.map(route => 'https://mardeinc.com' + route.path).sort());
 assert.equal(new Set(entries).size, entries.length, 'Duplicate sitemap URL');
+const productParagraphs = new Set();
 const titles = new Set();
 const descriptions = new Set();
 const fonts = new Set();
@@ -35,6 +36,27 @@ for (const route of publicRoutes) {
   for (const link of $('link[as="font"][href]').toArray()) {
     const url = new URL($(link).attr('href'), 'https://mardeinc.com' + route.path);
     if (url.origin === 'https://mardeinc.com') fonts.add(url.pathname);
+  }
+  const prose = pages[route.path].body;
+  assert.doesNotMatch(prose, /INTERFACENOT|stagingGround|01Build|\*\*Air\*\*\w|\]\(.*?\)\[/);
+  if (route.path === '/') {
+    assert.equal(prose.match(/handoff-1200.webp/g)?.length, 1);
+    assert.match(prose, /6\.4 min/);
+    assert.match(prose, /01 Build/);
+  }
+  if (route.path === '/technology/') {
+    assert.equal(prose.match(/An authorized operator starts/g)?.length, 1);
+    assert.match(prose, /Air staging Ground access EMS handoff/);
+    assert.match(prose, /V1 CONCEPT INTERFACE NOT LIVE/);
+  }
+  if (route.path === '/' || route.path === '/faq/') {
+    const faq = $('script[type="application/ld+json"]').toArray()
+      .map(node => JSON.parse($(node).text())).find(item => item['@type'] === 'FAQPage');
+    assert.equal(faq.mainEntity.length, route.path === '/' ? 4 : 20);
+    for (const question of faq.mainEntity) {
+      assert.equal(prose.split(question.name).length, 2, question.name);
+      assert.ok(prose.includes(question.acceptedAnswer.text), question.name);
+    }
   }
   const mainText = $('main').text();
   if (['/drone-aed-delivery-new-jersey/', '/teleoperated-ground-robot-emergency-response/', '/aed-delivery-before-ems-arrival/', '/for-ems-agencies/'].includes(route.path)) {
@@ -121,7 +143,16 @@ for (const route of publicRoutes) {
   }
   if (/^\/technology\/(air|ground|nexus|modules)\/$/.test(route.path)) {
     const count = $('article').first().text().split(/\s+/).length;
-    assert.ok(count >= 600 && count <= 1000, `${route.path}: ${count} words`);
+    assert.ok(count >= 300 && count <= 600, `${route.path}: ${count} words`);
+    assert.doesNotMatch($('h1').text(), /\|/);
+    assert.equal($('article ol li').length, 3);
+    assert.ok($('article a[href^="/technology/"]').filter((_,el) => $(el).attr('href') !== '/technology/').length);
+    for (const p of $('article section p').toArray()) {
+      const paragraph = $(p).text();
+      if (paragraph.length < 180) continue;
+      assert.ok(!productParagraphs.has(paragraph), 'Repeated product explanation: ' + paragraph);
+      productParagraphs.add(paragraph);
+    }
   }
   if (/^\/research\/.+\/$/.test(route.path)) {
     const article = $('article').first();

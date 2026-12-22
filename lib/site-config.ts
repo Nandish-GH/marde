@@ -1,7 +1,7 @@
 export const site = {
   name: "MARDE",
   legalName: "MARDE Inc.",
-  description: "MARDE develops emergency-response robotics in New Jersey for AED and tourniquet delivery before EMS arrival. Pre-prototype; no deployed systems.",
+  description: "MARDE is developing a human-directed drone and ground robot for outdoor AED and tourniquet delivery in New Jersey. Pre-prototype; no deployed systems.",
   tagline: "Response Starts Before Arrival",
   email: "team@mardeinc.com",
   instagram: "https://www.instagram.com/marde.inc",
@@ -12,11 +12,7 @@ export const site = {
   crunchbase: "https://www.crunchbase.com/organization/marde",
   linkedin: "https://www.linkedin.com/company/mardeinc/",
   wellfound: "https://wellfound.com/company/marde",
-  donateUrl:
-    process.env.NEXT_PUBLIC_STRIPE_DONATION_URL ||
-    "https://donate.stripe.com/8x214f7jVbKXdHWakm6kg00",
-  stripeBuyButtonId: process.env.NEXT_PUBLIC_STRIPE_BUY_BUTTON_ID || "buy_btn_1TtAD21bFOKTUCbJZQf715GX",
-  stripePublishableKey: process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || "pk_live_51T6KL71bFOKTUCbJCVEMdj7FUgESTmcwiYprdrD9GueyE9oU3BCZGWXGRDKhT5pZ2oEQGN29Zm0watOaQQxaE4Cl00HSYtZE1P",
+  donateUrl: "https://www.gofundme.com/f/help-marde-build-the-future-of-emergency-response",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://mardeinc.com",
   formspreeFormId: process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID || "mrpzqyak",
 } as const;

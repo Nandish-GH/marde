@@ -41,3 +41,9 @@
 
 .member:not(:has(.memberPhoto)){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.memberPhoto::after{display:none}.memberPhoto img{object-fit:cover;object-position:center 30%}
 @media(max-width:700px){.member:not(:has(.memberPhoto)){grid-template-columns:1fr;gap:12px}}
+
+.policy nav a,.policy li a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}.policy h2{scroll-margin-top:1rem}.policy p{max-width:68ch}
+
+.policy .contents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:0 24px;margin-block:24px 44px}
+.policy .contents a{font:14px/1.4 var(--v-body);padding-block:10px;text-decoration:none;border-bottom:1px solid var(--v-rule)}
+.policy .contents a:hover{text-decoration:underline;text-underline-offset:4px}

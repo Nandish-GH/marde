@@ -49,7 +49,7 @@ test("Nandish profile removes the portrait frame and adds motion-safe visual pol
 
 test("contact destinations, VCard download and discovery", async ({ page, request }) => {
   await page.goto("/nandish/");
-  const links = { Email: `mailto:${profile.email}`, LinkedIn: profile.linkedin, Schedule: profile.schedule, Instagram: "https://www.instagram.com/marde.inc", TikTok: "https://www.tiktok.com/@marde.inc", "Support MARDE": "https://donate.stripe.com/8x214f7jVbKXdHWakm6kg00", GitHub: profile.github, "Pitch Deck": "https://canva.link/bk6ie0o3romp57w", "Visit MARDE website": profile.companyUrl };
+  const links = { Email: `mailto:${profile.email}`, LinkedIn: profile.linkedin, Schedule: profile.schedule, Instagram: "https://www.instagram.com/marde.inc", TikTok: "https://www.tiktok.com/@marde.inc", "Support MARDE": "https://www.gofundme.com/f/help-marde-build-the-future-of-emergency-response", GitHub: profile.github, "Pitch Deck": "https://canva.link/bk6ie0o3romp57w", "Visit MARDE website": profile.companyUrl };
   for (const [name, href] of Object.entries(links)) {
     await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
     if (href.startsWith("https:") && name !== "Visit MARDE website") await expect(page.getByRole("link", { name, exact: true })).toHaveAttribute("rel", "noopener noreferrer");

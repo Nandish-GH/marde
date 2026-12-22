@@ -43,17 +43,9 @@ test("top control fades both ways and cannot receive focus while hidden", async 
   await expect(top).toHaveCSS("visibility", "hidden");
 });
 
-test("Stripe loads only on request and keeps a working fallback when blocked", async ({ page }) => {
-  let stripeRequests = 0;
-  await page.route("https://js.stripe.com/**", async route => { stripeRequests++; await route.abort(); });
+test("Support links directly to the GoFundMe campaign", async ({ page }) => {
   await page.goto("/support/");
-  expect(stripeRequests).toBe(0);
-  await page.getByRole("button", { name: "Open Stripe payment options" }).click();
-  await expect(page.locator("main").getByRole("alert")).toContainText("could not load");
-  expect(stripeRequests).toBeGreaterThan(0);
-  await expect(page.getByRole("link", { name: "Open secure payment page" })).toHaveAttribute("href", /^https:\/\/donate.stripe.com\//);
-  await page.setViewportSize({ width: 320, height: 900 });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expect(page.getByRole("link", { name: "Donate on GoFundMe" })).toHaveAttribute("href", "https://www.gofundme.com/f/help-marde-build-the-future-of-emergency-response");
 });
 
 test("footer color effects also work for keyboard focus without reduced-motion transitions", async ({ page }) => {
@@ -62,10 +54,10 @@ test("footer color effects also work for keyboard focus without reduced-motion t
   const instagram = page.getByRole("link", { name: "Instagram", exact: true });
   const tiktok = page.getByRole("link", { name: "TikTok", exact: true });
   await instagram.focus();
-  await expect(instagram).toHaveCSS("border-top-color", "rgb(143, 197, 242)");
-  await expect(instagram.locator("svg").first()).toHaveCSS("color", "rgb(143, 197, 242)");
+  await expect(instagram).toHaveCSS("border-top-color", "rgb(243, 243, 240)");
+  await expect(instagram.locator("svg").first()).toHaveCSS("color", "rgb(243, 243, 240)");
   await tiktok.focus();
-  await expect(tiktok).toHaveCSS("border-top-color", "rgb(185, 33, 45)");
-  await expect(tiktok.locator("svg").first()).toHaveCSS("color", "rgb(185, 33, 45)");
+  await expect(tiktok).toHaveCSS("border-top-color", "rgb(243, 243, 240)");
+  await expect(tiktok.locator("svg").first()).toHaveCSS("color", "rgb(243, 243, 240)");
   await expect(tiktok).toHaveCSS("transition-duration", "0s");
 });

@@ -7,7 +7,7 @@ export const responseGuides: DiscoveryPage[] = [
     slug: "drone-aed-delivery-new-jersey",
     title: "Drone AED Delivery in New Jersey | MARDE",
     description: "MARDE's proposed drone and ground approach to AED delivery in New Jersey: outdoor access, human oversight and research. Pre-prototype; no deployments.",
-    modified: "2026-12-03",
+    modified: "2026-12-14",
     sources: [sources.aed, sources.faa,
       { title: "New Jersey Department of Health: Office of Emergency Medical Services", url: "https://www.nj.gov/health/ems/" },
       { title: "FAA: UAS Facility Maps and their limitations", url: "https://www.faa.gov/uas/commercial_operators/uas_facility_maps" },
@@ -31,7 +31,7 @@ export const responseGuides: DiscoveryPage[] = [
         "Operating permission is a separate question from technical feasibility. The FAA's advanced-operations resources provide context; they are not approval of MARDE. Any flight activity would need a defined aircraft and operation, appropriate review and applicable permissions. The team does not claim an approved operational pathway or a ready-to-deploy agency program.",
       ] },
       { title: "New Jersey site-review checklist for a proposed exercise", paragraphs: [
-        "Use this checklist to prepare a tabletop discussion for one outdoor site. Record each answer, its owner and the evidence still needed. These are MARDE's proposed planning questions, not a state-approved protocol or a report of a completed exercise. A blank or unresolved item remains an open requirement.",
+        "Start a site record with four columns for the location, decision owner, permission evidence and unresolved conditions. For example, a park manager might confirm access to a gate while the aviation review remains open. Keep those decisions separate. Use this checklist to prepare a tabletop discussion for one outdoor site. Record each answer, its owner and the evidence still needed. These are MARDE's proposed planning questions, not a state-approved protocol or a report of a completed exercise. A blank or unresolved item remains an open requirement.",
       ], steps: [
         "Define the location and access task. Describe a non-patient training scenario, the equipment receiving point and the actual barrier: for example, a fenced recreation area with a designated open entrance. Record site permission, the cleared deployment area and a separate recovery rendezvous; do not assume access across private land.",
         "Assign the aviation review. Have the responsible aviation personnel assess the specific aircraft, route and operation. FAA UAS Facility Maps can inform controlled-airspace planning but do not grant flight authorization. Record the applicable permissions and unresolved restrictions; proximity to an airport cannot be resolved by a general promise of statewide coverage.",
@@ -48,6 +48,7 @@ export const responseGuides: DiscoveryPage[] = [
     related: [
       { title: "AED delivery timing and receiving worksheet", href: "/aed-delivery-before-ems-arrival/" },
       { title: "Drone-AED evidence and its limits", href: "/research/drone-aed-evidence/" },
+      { title: "Aviation review for proposed flights", href: "/research/aviation-pathway/" },
       { title: "MARDE Air: proposed transport architecture", href: "/technology/air/" },
       { title: "Evaluation guide for EMS agencies", href: "/for-ems-agencies/" },
     ],
@@ -94,7 +95,7 @@ export const responseGuides: DiscoveryPage[] = [
     slug: "aed-delivery-before-ems-arrival",
     title: "AED Delivery Before EMS Arrival | MARDE",
     description: "How to assess pre-EMS AED delivery: arrival, retrieval, human oversight and handoff. MARDE's pre-prototype objectives are separate from external evidence.",
-    modified: "2026-12-03",
+    modified: "2026-12-14",
     sources: [sources.aed, sources.cares],
     sections: [
       { title: "What does AED delivery before EMS arrival mean?", paragraphs: [
@@ -106,7 +107,7 @@ export const responseGuides: DiscoveryPage[] = [
         "An agency should also ask which incidents were eligible, which missions could not start and which attempts were abandoned. A fast successful attempt gives an incomplete picture if availability, recovery and failures are omitted. Local comparison data must use compatible definitions rather than treating every published response-time number as interchangeable.",
       ] },
       { title: "A timing worksheet for a simulated AED delivery", paragraphs: [
-        "Copy the following fields into an exercise record. Before starting, assign an observer, a shared clock and an observable definition for each event. Record missing events as not reached with the reason; do not replace them with an estimate. Use training equipment and simulated incidents. This worksheet is a proposed measurement aid, not a clinical protocol or a MARDE test result.",
+        "Try a missed handoff on paper. If the aircraft arrives but nobody retrieves the trainer, record the arrival time and leave retrieval marked “not reached”. Keep the attempt in the total. Compare retrieval with simulated EMS arrival only when both events were observed on the same clock. Copy the following fields into an exercise record. Before starting, assign an observer, a shared clock and an observable definition for each event. Record missing events as not reached with the reason; do not replace them with an estimate. Use training equipment and simulated incidents. This worksheet is a proposed measurement aid, not a clinical protocol or a MARDE test result.",
       ], steps: [
         "Scenario and denominator: record the exercise ID, configuration, receiving location, eligibility rule and all eligible scenarios, including missions that cannot launch. State why each unavailable, rejected or aborted attempt did not proceed.",
         "Common starting event (T0): define and record the simulated alert or other agreed start. Both the robotic sequence and any EMS comparison must use this same event; a drone launch timestamp cannot be compared directly with an EMS call-receipt timestamp.",
@@ -140,6 +141,7 @@ export const responseGuides: DiscoveryPage[] = [
     related: [
       { title: "Drone-AED evidence: primary sources and limits", href: "/research/drone-aed-evidence/" },
       { title: "New Jersey site-review checklist", href: "/drone-aed-delivery-new-jersey/" },
+      { title: "Training equipment and retrieval", href: "/technology/modules/" },
       { title: "EMS response-gap research", href: "/research/response-gap/" },
       { title: "Evaluation guide for EMS agencies", href: "/for-ems-agencies/" },
     ],

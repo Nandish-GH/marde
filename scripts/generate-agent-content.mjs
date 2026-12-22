@@ -11,7 +11,22 @@ for (const route of publicRoutes) {
   const html = await readFile(`out${route.path}index.html`, 'utf8');
   const $ = load(html);
   const root = $('main').length ? $('main').first() : $('body');
-  root.find('script,style,svg,form,[aria-hidden="true"],button:not([aria-expanded])').remove();
+  // The accordion server-renders its answers even when collapsed.
+  root.find('#faq [data-js-only]:has(button[aria-expanded])').removeAttr('data-js-only');
+  root.find('script,style,noscript,svg,form,img[alt=""],[data-js-only],#response-detail,[aria-hidden="true"],button:not([aria-expanded])').remove();
+  // Use the complete static transcripts instead of the initially selected demo state.
+  root.find('nav[aria-label="On this page"], ol:empty').remove();
+  root.find('span,strong,time,a').each((_, element) => {
+    const next = element.nextSibling;
+    if (next?.type === 'tag' || (next?.type === 'text' && /^[\p{L}\d]/u.test(next.data))) {
+      $(element).after(' ');
+    }
+  });
+  root.find('nav a').each((_,element) => {
+    if ($(element).parent().is('nav') && !$(element).parent().text().includes('·') && !$(element).closest('[aria-label="Breadcrumb"]').length) {
+      $(element).wrap('<p></p>');
+    }
+  });
   root.find('a[href]').each((_, element) => {
     const link = $(element);
     const href = link.attr('href');
