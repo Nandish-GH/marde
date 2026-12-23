@@ -19,25 +19,23 @@ test("top control fades both ways and cannot receive focus while hidden", async 
   const top = page.locator('a[aria-label="Scroll to top"]');
   await expect(top).toHaveAttribute("tabindex", "-1");
   await expect(top).toHaveCSS("visibility", "hidden");
+  await top.evaluate(el => {
+    el.dataset.opacityTransitions = "0";
+    el.addEventListener("transitionrun", event => {
+      if ((event as TransitionEvent).propertyName === "opacity") {
+        el.dataset.opacityTransitions = String(Number(el.dataset.opacityTransitions) + 1);
+      }
+    });
+  });
   await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
   await expect(top).toHaveAttribute("data-visible", "true");
-  const fadeIn = await top.evaluate(async el => {
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    return Number(getComputedStyle(el).opacity);
-  });
-  expect(fadeIn).toBeGreaterThan(0);
-  expect(fadeIn).toBeLessThan(1);
+  await expect(top).toHaveAttribute("data-opacity-transitions", "1");
   await expect(top).toHaveCSS("opacity", "1");
   await expect(top).toHaveCSS("background-color", "rgb(24, 24, 23)");
   await expect(top).toHaveAttribute("tabindex", "0");
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect(top).toHaveAttribute("data-visible", "false");
-  const fadeOut = await top.evaluate(async el => {
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    return Number(getComputedStyle(el).opacity);
-  });
-  expect(fadeOut).toBeGreaterThan(0);
-  expect(fadeOut).toBeLessThan(1);
+  await expect(top).toHaveAttribute("data-opacity-transitions", "2");
   await expect(top).toHaveAttribute("aria-hidden", "true");
   await expect(top).toHaveAttribute("tabindex", "-1");
   await expect(top).toHaveCSS("visibility", "hidden");
