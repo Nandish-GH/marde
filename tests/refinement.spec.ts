@@ -5,7 +5,10 @@ test("direct entries, fragments, reload and history never restart the push", asy
   await page.addInitScript(() => {
     const animate = Element.prototype.animate;
     Element.prototype.animate = function (...args) {
-      if (this.matches(".v2-opening")) document.documentElement.dataset.push = "played";
+      if (this.matches(".v2-opening")) {
+        document.documentElement.dataset.push = "played";
+        document.documentElement.dataset.pushBeforeHero = String(!document.querySelector("#hero-heading"));
+      }
       return animate.apply(this, args);
     };
   });
@@ -20,6 +23,7 @@ test("direct entries, fragments, reload and history never restart the push", asy
   await expect(page.locator("#response-gap")).toBeInViewport();
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-push", "played");
+  await expect(page.locator("html")).toHaveAttribute("data-push-before-hero", "true");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(".v2-opening")).toBeHidden();
   await page.emulateMedia({ reducedMotion: "no-preference" });

@@ -1,4 +1,3 @@
-import { OpeningReveal } from "./motion";
 import Link from "next/link";
 import { site } from "../../lib/site-config";
 import { HandoffIllustration } from "./handoff-illustration";
@@ -18,7 +17,6 @@ const platform = [
 export function Home() {
   return (
     <div data-v2-home>
-      <OpeningReveal />
       <section className={s.publicationHero} aria-labelledby="hero-heading">
         <div>
           <h1 id="hero-heading">

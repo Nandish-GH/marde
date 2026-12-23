@@ -7,6 +7,7 @@ import { Footer } from "../components/v2/footer";
 import { site } from "./content";
 import { ScrollTop } from "../components/v2/scroll-top";
 import { Header } from "../components/v2/header";
+import { OpeningReveal } from "../components/v2/opening-reveal";
 import { Motion } from "../components/v2/motion";
 import { canonicalSiteUrl, socialImage } from "./metadata";
 import { AnalyticsConsent } from "./analytics-consent";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${ibmPlexMono.variable}`}>
       <body>
+        <OpeningReveal />
         <noscript>
           <style>{`[data-js-only]{display:none!important}[data-transcript]{display:grid!important}`}</style>
         </noscript>
